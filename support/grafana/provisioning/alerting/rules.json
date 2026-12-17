@@ -1,0 +1,868 @@
+{
+  "apiVersion": 1,
+  "groups": [
+    {
+      "orgId": 1,
+      "name": "guardrails-demo",
+      "folder": "Guardrail Alerts",
+      "interval": "30s",
+      "rules": [
+        {
+          "uid": "http-5xx-warning",
+          "title": "HTTP 5xx WARNING",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"http-5xx\"}[7d]) == bool 1",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "warning",
+            "signal": "http-5xx",
+            "panel": "14",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "HTTP 5xx{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "За 5 минут ≥ 1% / ≥ 5%, минимум 100 ответов, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=14{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "http-5xx-critical",
+          "title": "HTTP 5xx CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"http-5xx\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "http-5xx",
+            "panel": "14",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "HTTP 5xx{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "За 5 минут ≥ 1% / ≥ 5%, минимум 100 ответов, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=14{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "http-4xx-warning",
+          "title": "HTTP 4xx WARNING",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"http-4xx\"}[7d]) == bool 1",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "warning",
+            "signal": "http-4xx",
+            "panel": "14",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "HTTP 4xx{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "За 5 минут ≥ 5% / ≥ 20%, минимум 100 ответов, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=14{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "http-4xx-critical",
+          "title": "HTTP 4xx CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"http-4xx\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "http-4xx",
+            "panel": "14",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "HTTP 4xx{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "За 5 минут ≥ 5% / ≥ 20%, минимум 100 ответов, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=14{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "qwen-errors-warning",
+          "title": "QWEN errors WARNING",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"qwen-errors\"}[7d]) == bool 1",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "warning",
+            "signal": "qwen-errors",
+            "panel": "19",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "QWEN errors{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "HTTP 500 за 5 минут ≥ 1% / ≥ 5%, минимум 100 вызовов, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=19{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "qwen-errors-critical",
+          "title": "QWEN errors CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"qwen-errors\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "qwen-errors",
+            "panel": "19",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "QWEN errors{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "HTTP 500 за 5 минут ≥ 1% / ≥ 5%, минимум 100 вызовов, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=19{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "latency-p50-warning",
+          "title": "GRProxy p50 WARNING",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"latency-p50\"}[7d]) == bool 1",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "warning",
+            "signal": "latency-p50",
+            "panel": "15",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "GRProxy p50{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Полный запрос за 5 минут ≥ 80 / ≥ 100 мс, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=15{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "latency-p50-critical",
+          "title": "GRProxy p50 CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"latency-p50\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "latency-p50",
+            "panel": "15",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "GRProxy p50{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Полный запрос за 5 минут ≥ 80 / ≥ 100 мс, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=15{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "latency-p95-warning",
+          "title": "GRProxy p95 WARNING",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"latency-p95\"}[7d]) == bool 1",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "warning",
+            "signal": "latency-p95",
+            "panel": "15",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "GRProxy p95{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Полный запрос за 5 минут ≥ 160 / ≥ 200 мс, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=15{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "latency-p95-critical",
+          "title": "GRProxy p95 CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"latency-p95\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "latency-p95",
+            "panel": "15",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "GRProxy p95{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Полный запрос за 5 минут ≥ 160 / ≥ 200 мс, выдержка 2 минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=15{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "block-share-warning",
+          "title": "BLOCK share change WARNING",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"block-share\"}[7d]) == bool 1",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "warning",
+            "signal": "block-share",
+            "panel": "34",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "BLOCK share change{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "5 минут против предыдущих 30 минут. Изменение в 2 / 5 раз, ≥ 1 п. п., от 100 решений в каждом окне.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=34{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "block-share-critical",
+          "title": "BLOCK share change CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"block-share\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "block-share",
+            "panel": "34",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "BLOCK share change{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "5 минут против предыдущих 30 минут. Изменение в 2 / 5 раз, ≥ 1 п. п., от 100 решений в каждом окне.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=34{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "health-check-failed",
+          "title": "Guard health check failed CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"health-check-failed\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "health-check-failed",
+            "panel": "17",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "Guard health check failed{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Проверка завершилась отказом или таймаутом в течение 30 секунд.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=17{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "gpu-over-80",
+          "title": "GPU above 80% WARNING",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"gpu-over-80\"}[7d]) == bool 1",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "warning",
+            "signal": "gpu-over-80",
+            "panel": "21",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "GPU above 80%{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Загрузка отдельного GPU выше 80% в течение 5 минут.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=21{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "ready-replicas-deficit",
+          "title": "Running replicas below plan WARNING",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"ready-replicas-deficit\"}[7d]) == bool 1",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "warning",
+            "signal": "ready-replicas-deficit",
+            "panel": "16",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "Running replicas below plan{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Факт ниже плана вне раскатки в течение 5 минут.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=16{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "metrics-scrape-missing",
+          "title": "Guardrail metrics scrape unavailable CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"metrics-scrape-missing\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "metrics-scrape-missing",
+            "panel": "35",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "Guardrail metrics scrape unavailable{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Нет успешного сбора метрик в течение минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=35{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "guard-data-missing",
+          "title": "Guard telemetry missing CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"guard-data-missing\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "guard-data-missing",
+            "panel": "5",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "Guard telemetry missing{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Пропали реплики, результат или свежая отметка health check.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=5{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "gpu-data-missing",
+          "title": "GPU telemetry missing CRITICAL",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"gpu-data-missing\"}[7d]) == bool 2",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "critical",
+            "signal": "gpu-data-missing",
+            "panel": "21",
+            "dashboard": "guardrails-v1"
+          },
+          "annotations": {
+            "summary": "GPU telemetry missing{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Ожидаемый GPU не отдаёт метрики более минуты.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v1/guardrails-v1?viewPanel=21{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}"
+          }
+        },
+        {
+          "uid": "demo-ci-block",
+          "title": "DEMO · CI BLOCK WARNING",
+          "condition": "A",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "editorMode": "code",
+                "expr": "last_over_time(gr:confirmed{signal=\"demo-ci-block\"}[7d]) == bool 1",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            }
+          ],
+          "noDataState": "KeepLast",
+          "execErrState": "Error",
+          "for": "0s",
+          "isPaused": false,
+          "labels": {
+            "service": "guardrails-demo",
+            "severity": "warning",
+            "signal": "demo-ci-block",
+            "panel": "36",
+            "dashboard": "guardrails-v2"
+          },
+          "annotations": {
+            "summary": "DEMO · CI BLOCK{{ if $labels.guard }} · {{ $labels.guard }}{{ end }}{{ if $labels.agent }} · {{ $labels.agent }}{{ end }}",
+            "description": "Учебное предупреждение по сценарию роста BLOCK у CI. Пороги рабочего контура не согласованы.",
+            "dashboard_url": "http://localhost:3000/d/guardrails-v2/guardrails-v2?viewPanel=36{{ if $labels.guard }}&var-guard={{ $labels.guard }}{{ end }}&var-ci={{ $labels.agent }}"
+          }
+        }
+      ]
+    }
+  ]
+}

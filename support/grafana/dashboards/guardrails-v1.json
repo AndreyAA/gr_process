@@ -1,0 +1,3207 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "v1",
+      "type": "link",
+      "url": "/d/guardrails-v1/guardrails-v1"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "v2",
+      "type": "link",
+      "url": "/d/guardrails-v2/guardrails-v2"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "v3",
+      "type": "link",
+      "url": "/d/guardrails-v3/guardrails-v3"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Все события",
+      "type": "link",
+      "url": "/d/guardrails-events/guardrails-events"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Сравнение v1/v2/v3",
+      "type": "link",
+      "url": "/d/guardrails-increments/guardrails-increments"
+    }
+  ],
+  "liveNow": false,
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "L1 · Обзор дежурного",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "title": "CRITICAL",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "(sum(local_alert_status{status=\"firing\",severity=\"critical\",agent=\"\"}) or vector(0)) and on () (up{job=\"local-alert-receiver\"} == 1)",
+          "format": "time_series",
+          "range": false,
+          "instant": true,
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 1,
+                "color": "red"
+              }
+            ]
+          },
+          "links": [
+            {
+              "title": "Все события",
+              "url": "/d/guardrails-events/guardrails-events?${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "WARNING",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 3,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "(sum(local_alert_status{status=\"firing\",severity=\"warning\",agent=\"\"}) or vector(0)) and on () (up{job=\"local-alert-receiver\"} == 1)",
+          "format": "time_series",
+          "range": false,
+          "instant": true,
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 1,
+                "color": "orange"
+              }
+            ]
+          },
+          "links": [
+            {
+              "title": "Все события",
+              "url": "/d/guardrails-events/guardrails-events?${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 32,
+      "title": "OK / 7",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 6,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum(guard_healthcheck_success and (time() - guard_healthcheck_last_run_timestamp_seconds <= 45))",
+          "format": "time_series",
+          "range": false,
+          "instant": true,
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "red"
+              },
+              {
+                "value": 7,
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 35,
+      "title": "Сбор",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 9,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "(time() - timestamp(up{job=\"guardrail-demo\"})) and (up{job=\"guardrail-demo\"} == 1)",
+          "format": "time_series",
+          "range": false,
+          "instant": true,
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "NO DATA"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Приоритетный сигнал · все события ↗",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "(bottomk(1, (1000 * local_alert_started_timestamp_seconds{status=\"firing\",dashboard!=\"\",agent=\"\"} and on () (up{job=\"local-alert-receiver\"} == 1)) and (local_alert_status{severity=\"critical\"} == 1)) or (bottomk(1, 1000 * local_alert_started_timestamp_seconds{status=\"firing\",dashboard!=\"\",agent=\"\"} and on () (up{job=\"local-alert-receiver\"} == 1)) unless on () (local_alert_status{severity=\"critical\",status=\"firing\"} == 1))) or on () (label_replace(vector(0), \"alertname\", \"Нет активных\", \"__name__\", \".*\") and on () (up{job=\"local-alert-receiver\"} == 1))",
+          "format": "table",
+          "range": false,
+          "instant": true,
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "minWidth": 62
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "panel"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dashboard"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Начало"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Уровень"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "warning": {
+                        "text": "WARN",
+                        "color": "orange"
+                      },
+                      "critical": {
+                        "text": "CRIT",
+                        "color": "red"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Гардрейл"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 146
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Начало"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "—",
+                        "color": "text"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 155
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Сигнал"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "События",
+                    "url": "/d/guardrails-events/guardrails-events?${__url_time_range}"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 165
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "Уровень",
+            "desc": false
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "instance": true,
+              "job": true,
+              "status": true,
+              "__name__": true,
+              "alert_instance": true,
+              "service": true,
+              "dependency": true,
+              "quantile": true,
+              "signal": true,
+              "hold": true,
+              "upstream": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "alertname": "Сигнал",
+              "severity": "Уровень",
+              "guard": "Гардрейл",
+              "agent": "CI",
+              "gpu_instance": "GPU",
+              "Value": "Начало"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Техническое состояние · полный запрос GRProxy и отдельные вызовы Qwen и гардрейлов",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(label_replace(vector(0), \"object\", \"GRProxy\", \"__name__\", \".*\") or label_replace(vector(1), \"object\", \"QWEN\", \"__name__\", \".*\") or label_replace(vector(2), \"object\", \"prompt_injection\", \"__name__\", \".*\") or label_replace(vector(3), \"object\", \"toxic\", \"__name__\", \".*\") or label_replace(vector(4), \"object\", \"prompt_leak\", \"__name__\", \".*\") or label_replace(vector(5), \"object\", \"loop\", \"__name__\", \".*\") or label_replace(vector(6), \"object\", \"sdct\", \"__name__\", \".*\") or label_replace(vector(7), \"object\", \"authority_control\", \"__name__\", \".*\") or label_replace(vector(8), \"object\", \"hallucinations\", \"__name__\", \".*\"), \"indicator\", \"rank\", \"object\", \".+\") or label_replace(label_replace((service_health) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"Health\", \"object\", \".+\") or label_replace(label_replace(((guard_healthcheck_success and (time() - guard_healthcheck_last_run_timestamp_seconds <= 45)) or (0 * (time() - guard_healthcheck_last_run_timestamp_seconds > 45) - 1)) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"Health\", \"object\", \".+\") or label_replace(label_replace((time() - guard_healthcheck_last_run_timestamp_seconds) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"Возраст\", \"object\", \".+\") or label_replace(label_replace((sum by (service) (rate(service_requests_total[5m]))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"RPS\", \"object\", \".+\") or label_replace(label_replace((sum by (guard) (rate(guard_requests_total[5m]))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"RPS\", \"object\", \".+\") or label_replace(label_replace((label_replace(1000 * histogram_quantile(0.5, sum by (le) (rate(proxy_request_duration_seconds_bucket[5m]))), \"service\", \"GRProxy\", \"__name__\", \".*\")) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"p50\", \"object\", \".+\") or label_replace(label_replace((label_replace(1000 * histogram_quantile(0.5, sum by (le) (rate(upstream_request_duration_seconds_bucket{upstream=\"qwen\"}[5m]))), \"service\", \"QWEN\", \"__name__\", \".*\")) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"p50\", \"object\", \".+\") or label_replace(label_replace((1000 * histogram_quantile(0.5, sum by (upstream,le) (rate(upstream_request_duration_seconds_bucket{upstream!=\"qwen\"}[5m])))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"upstream\", \"(.+)\"), \"indicator\", \"p50\", \"object\", \".+\") or label_replace(label_replace((label_replace(1000 * histogram_quantile(0.95, sum by (le) (rate(proxy_request_duration_seconds_bucket[5m]))), \"service\", \"GRProxy\", \"__name__\", \".*\")) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"p95\", \"object\", \".+\") or label_replace(label_replace((label_replace(1000 * histogram_quantile(0.95, sum by (le) (rate(upstream_request_duration_seconds_bucket{upstream=\"qwen\"}[5m]))), \"service\", \"QWEN\", \"__name__\", \".*\")) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"p95\", \"object\", \".+\") or label_replace(label_replace((1000 * histogram_quantile(0.95, sum by (upstream,le) (rate(upstream_request_duration_seconds_bucket{upstream!=\"qwen\"}[5m])))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"upstream\", \"(.+)\"), \"indicator\", \"p95\", \"object\", \".+\") or label_replace(label_replace((guard_pods_running or (0 * guard_info - 1)) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"Факт\", \"object\", \".+\") or label_replace(label_replace((guard_pods_desired or (0 * guard_info - 1)) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"План\", \"object\", \".+\") or label_replace(label_replace((guard_pods_ready or (0 * guard_info - 1)) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"Ready\", \"object\", \".+\") or label_replace(label_replace(((max by (guard) (guard_gpu_utilization_ratio) unless on (guard) (guard_gpu_expected unless guard_gpu_utilization_ratio)) or on (guard) (0 * max by (guard) (guard_gpu_expected) - 1) or on (guard) (0 * guard_info - 2)) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"GPU max\", \"object\", \".+\")",
+          "format": "table",
+          "range": false,
+          "instant": true,
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "description": "Health показывает доступность. Результат старше 45 с помечается STALE. Возраст в секундах. Перцентили за 5 минут оценены по гистограммам.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "text"
+              }
+            ]
+          },
+          "decimals": 1,
+          "noValue": "—",
+          "custom": {
+            "minWidth": 63
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "object\\indicator"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Сервис / гардрейл"
+              },
+              {
+                "id": "custom.width",
+                "value": 157
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Детали · HTTP",
+                    "url": "/d/guardrails-v1/details?${__url_time_range}&var-object=${__value.raw}&viewPanel=49"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Health"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "FAIL",
+                        "color": "red"
+                      },
+                      "1": {
+                        "text": "OK",
+                        "color": "green"
+                      },
+                      "-1": {
+                        "text": "STALE",
+                        "color": "orange"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ready"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-1": {
+                        "text": "NO DATA",
+                        "color": "red"
+                      },
+                      "-2": {
+                        "text": "N/A",
+                        "color": "text"
+                      },
+                      "0": {
+                        "text": "0",
+                        "color": "red"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "План"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-1": {
+                        "text": "NO DATA",
+                        "color": "red"
+                      },
+                      "-2": {
+                        "text": "N/A",
+                        "color": "text"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Факт"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-1": {
+                        "text": "NO DATA",
+                        "color": "red"
+                      },
+                      "-2": {
+                        "text": "N/A",
+                        "color": "text"
+                      },
+                      "0": {
+                        "text": "0",
+                        "color": "red"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "GPU max"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "text"
+                    },
+                    {
+                      "value": 0.80000001,
+                      "color": "orange"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-1": {
+                        "text": "NO DATA",
+                        "color": "red"
+                      },
+                      "-2": {
+                        "text": "N/A",
+                        "color": "text"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p50"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p95"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Возраст"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RPS"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "NO TRAFFIC",
+                        "color": "orange"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "transformations": [
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "columnField": "indicator",
+            "rowField": "object",
+            "valueField": "Value"
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "rank": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "HTTP и итоговый BLOCK · 30 / 10 / 5 минут",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 15
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(label_replace(vector(0), \"object\", \"GRProxy\", \"__name__\", \".*\") or label_replace(vector(1), \"object\", \"QWEN\", \"__name__\", \".*\") or label_replace(vector(2), \"object\", \"prompt_injection\", \"__name__\", \".*\") or label_replace(vector(3), \"object\", \"toxic\", \"__name__\", \".*\") or label_replace(vector(4), \"object\", \"prompt_leak\", \"__name__\", \".*\") or label_replace(vector(5), \"object\", \"loop\", \"__name__\", \".*\") or label_replace(vector(6), \"object\", \"sdct\", \"__name__\", \".*\") or label_replace(vector(7), \"object\", \"authority_control\", \"__name__\", \".*\") or label_replace(vector(8), \"object\", \"hallucinations\", \"__name__\", \".*\"), \"indicator\", \"rank\", \"object\", \".+\") or label_replace(label_replace((100 * (sum by (service) (increase(service_requests_total{status=~\"5..\"}[30m])) or 0 * sum by (service) (increase(service_requests_total{}[30m]))) / sum by (service) (increase(service_requests_total{}[30m]))) and (sum by (service) (increase(service_requests_total{}[30m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"5xx 30m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (guard) (increase(guard_requests_total{status=~\"5..\"}[30m])) or 0 * sum by (guard) (increase(guard_requests_total{}[30m]))) / sum by (guard) (increase(guard_requests_total{}[30m]))) and (sum by (guard) (increase(guard_requests_total{}[30m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"5xx 30m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (service) (increase(service_requests_total{status=~\"5..\"}[10m])) or 0 * sum by (service) (increase(service_requests_total{}[10m]))) / sum by (service) (increase(service_requests_total{}[10m]))) and (sum by (service) (increase(service_requests_total{}[10m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"5xx 10m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (guard) (increase(guard_requests_total{status=~\"5..\"}[10m])) or 0 * sum by (guard) (increase(guard_requests_total{}[10m]))) / sum by (guard) (increase(guard_requests_total{}[10m]))) and (sum by (guard) (increase(guard_requests_total{}[10m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"5xx 10m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (service) (increase(service_requests_total{status=~\"5..\"}[5m])) or 0 * sum by (service) (increase(service_requests_total{}[5m]))) / sum by (service) (increase(service_requests_total{}[5m]))) and (sum by (service) (increase(service_requests_total{}[5m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"5xx 5m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (guard) (increase(guard_requests_total{status=~\"5..\"}[5m])) or 0 * sum by (guard) (increase(guard_requests_total{}[5m]))) / sum by (guard) (increase(guard_requests_total{}[5m]))) and (sum by (guard) (increase(guard_requests_total{}[5m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"5xx 5m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (service) (increase(service_requests_total{status=~\"4..\"}[30m])) or 0 * sum by (service) (increase(service_requests_total{}[30m]))) / sum by (service) (increase(service_requests_total{}[30m]))) and (sum by (service) (increase(service_requests_total{}[30m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"4xx 30m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (guard) (increase(guard_requests_total{status=~\"4..\"}[30m])) or 0 * sum by (guard) (increase(guard_requests_total{}[30m]))) / sum by (guard) (increase(guard_requests_total{}[30m]))) and (sum by (guard) (increase(guard_requests_total{}[30m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"4xx 30m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (service) (increase(service_requests_total{status=~\"4..\"}[10m])) or 0 * sum by (service) (increase(service_requests_total{}[10m]))) / sum by (service) (increase(service_requests_total{}[10m]))) and (sum by (service) (increase(service_requests_total{}[10m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"4xx 10m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (guard) (increase(guard_requests_total{status=~\"4..\"}[10m])) or 0 * sum by (guard) (increase(guard_requests_total{}[10m]))) / sum by (guard) (increase(guard_requests_total{}[10m]))) and (sum by (guard) (increase(guard_requests_total{}[10m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"4xx 10m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (service) (increase(service_requests_total{status=~\"4..\"}[5m])) or 0 * sum by (service) (increase(service_requests_total{}[5m]))) / sum by (service) (increase(service_requests_total{}[5m]))) and (sum by (service) (increase(service_requests_total{}[5m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"4xx 5m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (guard) (increase(guard_requests_total{status=~\"4..\"}[5m])) or 0 * sum by (guard) (increase(guard_requests_total{}[5m]))) / sum by (guard) (increase(guard_requests_total{}[5m]))) and (sum by (guard) (increase(guard_requests_total{}[5m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"4xx 5m\", \"object\", \".*\") or label_replace(label_replace((100 * (sum by (guard) (increase(proxy_decisions_total{final_decision=\"BLOCK\"}[30m])) or 0 * sum by (guard) (increase(proxy_decisions_total{final_decision=~\"ALLOW|BLOCK\"}[30m]))) / sum by (guard) (increase(proxy_decisions_total{final_decision=~\"ALLOW|BLOCK\"}[30m]))) and (sum by (guard) (increase(proxy_decisions_total{final_decision=~\"ALLOW|BLOCK\"}[30m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"BLOCK 30m\", \"object\", \".*\") or label_replace(label_replace((0 * service_health - 1) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"BLOCK 30m\", \"object\", \".+\") or label_replace(label_replace((100 * (sum by (guard) (increase(proxy_decisions_total{final_decision=\"BLOCK\"}[10m])) or 0 * sum by (guard) (increase(proxy_decisions_total{final_decision=~\"ALLOW|BLOCK\"}[10m]))) / sum by (guard) (increase(proxy_decisions_total{final_decision=~\"ALLOW|BLOCK\"}[10m]))) and (sum by (guard) (increase(proxy_decisions_total{final_decision=~\"ALLOW|BLOCK\"}[10m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"BLOCK 10m\", \"object\", \".*\") or label_replace(label_replace((0 * service_health - 1) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"BLOCK 10m\", \"object\", \".+\") or label_replace(label_replace((100 * (sum by (guard) (increase(proxy_decisions_total{final_decision=\"BLOCK\"}[5m])) or 0 * sum by (guard) (increase(proxy_decisions_total{final_decision=~\"ALLOW|BLOCK\"}[5m]))) / sum by (guard) (increase(proxy_decisions_total{final_decision=~\"ALLOW|BLOCK\"}[5m]))) and (sum by (guard) (increase(proxy_decisions_total{final_decision=~\"ALLOW|BLOCK\"}[5m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"BLOCK 5m\", \"object\", \".*\") or label_replace(label_replace((0 * service_health - 1) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"service\", \"(.+)\"), \"indicator\", \"BLOCK 5m\", \"object\", \".+\")",
+          "format": "table",
+          "range": false,
+          "instant": true,
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "description": "— нет знаменателя или данных. N/A показатель неприменим. Охват истории показан ниже.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "text"
+              }
+            ]
+          },
+          "decimals": 2,
+          "noValue": "—",
+          "custom": {
+            "minWidth": 63
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "N/A",
+                  "color": "text"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "object\\indicator"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Сервис / гардрейл"
+              },
+              {
+                "id": "custom.width",
+                "value": 157
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Детали · HTTP",
+                    "url": "/d/guardrails-v1/details?${__url_time_range}&var-object=${__value.raw}&viewPanel=49"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4xx 5m"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "text"
+                    },
+                    {
+                      "value": 5,
+                      "color": "orange"
+                    },
+                    {
+                      "value": 20,
+                      "color": "red"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5xx 5m"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "text"
+                    },
+                    {
+                      "value": 1,
+                      "color": "orange"
+                    },
+                    {
+                      "value": 5,
+                      "color": "red"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "transformations": [
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "columnField": "indicator",
+            "rowField": "object",
+            "valueField": "Value"
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "rank": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "title": "Успешные сборы за окно · доступно минут",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 27
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum_over_time(up{job=\"guardrail-demo\"}[30m])/4",
+          "format": "time_series",
+          "range": false,
+          "instant": true,
+          "legendFormat": "из 30",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum_over_time(up{job=\"guardrail-demo\"}[10m])/4",
+          "format": "time_series",
+          "range": false,
+          "instant": true,
+          "legendFormat": "из 10",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum_over_time(up{job=\"guardrail-demo\"}[5m])/4",
+          "format": "time_series",
+          "range": false,
+          "instant": true,
+          "legendFormat": "из 5",
+          "refId": "C"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "RPS по гардрейлам",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 27
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (guard) (rate(guard_requests_total[5m]))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "GPU · по инстансу",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 27
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "guard_gpu_utilization_ratio",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} / {{gpu_instance}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Выборка · ответы и итоговые решения",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 34
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(label_replace(vector(0), \"object\", \"prompt_injection\", \"__name__\", \".*\") or label_replace(vector(1), \"object\", \"toxic\", \"__name__\", \".*\") or label_replace(vector(2), \"object\", \"prompt_leak\", \"__name__\", \".*\") or label_replace(vector(3), \"object\", \"loop\", \"__name__\", \".*\") or label_replace(vector(4), \"object\", \"sdct\", \"__name__\", \".*\") or label_replace(vector(5), \"object\", \"authority_control\", \"__name__\", \".*\") or label_replace(vector(6), \"object\", \"hallucinations\", \"__name__\", \".*\"), \"indicator\", \"rank\", \"object\", \".+\") or label_replace(label_replace((sum by (guard) (increase(guard_requests_total[30m]))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"HTTP 30m\", \"object\", \".+\") or label_replace(label_replace((sum by (guard) (increase(proxy_decisions_total[30m]))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"Реш. 30m\", \"object\", \".+\") or label_replace(label_replace((sum by (guard) (increase(guard_requests_total[10m]))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"HTTP 10m\", \"object\", \".+\") or label_replace(label_replace((sum by (guard) (increase(proxy_decisions_total[10m]))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"Реш. 10m\", \"object\", \".+\") or label_replace(label_replace((sum by (guard) (increase(guard_requests_total[5m]))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"HTTP 5m\", \"object\", \".+\") or label_replace(label_replace((sum by (guard) (increase(proxy_decisions_total[5m]))) and on () (up{job=\"guardrail-demo\"} == 1), \"object\", \"$1\", \"guard\", \"(.+)\"), \"indicator\", \"Реш. 5m\", \"object\", \".+\")",
+          "format": "table",
+          "range": false,
+          "instant": true,
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "text"
+              }
+            ]
+          },
+          "decimals": 0,
+          "noValue": "—",
+          "custom": {
+            "minWidth": 63
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "object\\indicator"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Гардрейл"
+              },
+              {
+                "id": "custom.width",
+                "value": 157
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "HTTP 5m"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "NO TRAFFIC",
+                        "color": "orange"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "orange"
+                    },
+                    {
+                      "value": 100,
+                      "color": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Реш. 5m"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Нет решений",
+                        "color": "orange"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "value": null,
+                      "color": "orange"
+                    },
+                    {
+                      "value": 100,
+                      "color": "text"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "transformations": [
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "columnField": "indicator",
+            "rowField": "object",
+            "valueField": "Value"
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "rank",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "rank": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "title": "Поток · последние 5 минут",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 44
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(sum by (guard) (increase(guard_requests_total[5m])), \"category\", \"Ответы\", \"guard\", \".+\") and on () (up{job=\"guardrail-demo\"} == 1)",
+          "format": "time_series",
+          "range": false,
+          "instant": true,
+          "legendFormat": "{{guard}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "text"
+              }
+            ]
+          },
+          "decimals": 0,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "NO TRAFFIC",
+                  "color": "blue"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 1e-06,
+                "to": 99.999999,
+                "result": {
+                  "text": "LOW TRAFFIC",
+                  "color": "orange"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "L2 · Детали выбранного гардрейла",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 47
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "title": "HTTP-ответы по статусу",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 48
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (status) (rate(guard_requests_total{guard=~\"$guard\"}[5m]))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "HTTP {{status}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "title": "Итоговые решения · запросов/с",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 48
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (final_decision) (rate(proxy_decisions_total{guard=~\"$guard\"}[5m]))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{final_decision}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "title": "Доля HTTP 4xx и 5xx · гардрейл",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 56
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "(100 * (sum by (guard) (increase(guard_requests_total{guard=~\"$guard\",status=~\"4..\"}[5m])) or 0 * sum by (guard) (increase(guard_requests_total{guard=~\"$guard\"}[5m]))) / sum by (guard) (increase(guard_requests_total{guard=~\"$guard\"}[5m]))) and (sum by (guard) (increase(guard_requests_total{guard=~\"$guard\"}[5m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1)",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} · 4xx",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "(100 * (sum by (guard) (increase(guard_requests_total{guard=~\"$guard\",status=~\"5..\"}[5m])) or 0 * sum by (guard) (increase(guard_requests_total{guard=~\"$guard\"}[5m]))) / sum by (guard) (increase(guard_requests_total{guard=~\"$guard\"}[5m]))) and (sum by (guard) (increase(guard_requests_total{guard=~\"$guard\"}[5m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1)",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} · 5xx",
+          "refId": "B"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "title": "Полное время запроса GRProxy · p50 / p95",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 56
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "1000 * histogram_quantile(0.50, sum by (le) (rate(proxy_request_duration_seconds_bucket[5m])))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "p50",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "1000 * histogram_quantile(0.95, sum by (le) (rate(proxy_request_duration_seconds_bucket[5m])))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "p95",
+          "refId": "B"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "title": "Реплики · факт / план / Ready",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 64
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "label_replace(guard_pods_desired{guard=~\"$guard\"}, \"replica_type\", \"план\", \"guard\", \".*\") or label_replace(guard_pods_running{guard=~\"$guard\"}, \"replica_type\", \"факт\", \"guard\", \".*\") or label_replace(guard_pods_ready{guard=~\"$guard\"}, \"replica_type\", \"Ready\", \"guard\", \".*\")",
+          "format": "table",
+          "range": false,
+          "instant": true,
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": []
+      },
+      "transformations": [
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "columnField": "replica_type",
+            "rowField": "guard",
+            "valueField": "Value"
+          }
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Проверки здоровья · история исходов",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 64
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (outcome) (rate(guard_healthcheck_total{guard=~\"$guard\"}[5m]))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{outcome}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "title": "BLOCK · текущие 5 минут и база 30 минут до окна",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 72
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "gr:block_current{guard=~\"$guard\"}",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} · 5 минут",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "gr:block_baseline{guard=~\"$guard\"}",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} · база",
+          "refId": "B"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "title": "Вызов гардрейла · p50 / p95 / p99",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 72
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "1000 * histogram_quantile(0.5, sum by (le,upstream) (rate(upstream_request_duration_seconds_bucket{upstream=~\"$guard\",upstream!=\"qwen\"}[5m])))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{upstream}} · p50",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "1000 * histogram_quantile(0.95, sum by (le,upstream) (rate(upstream_request_duration_seconds_bucket{upstream=~\"$guard\",upstream!=\"qwen\"}[5m])))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{upstream}} · p95",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "1000 * histogram_quantile(0.99, sum by (le,upstream) (rate(upstream_request_duration_seconds_bucket{upstream=~\"$guard\",upstream!=\"qwen\"}[5m])))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{upstream}} · p99",
+          "refId": "C"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "type": "row",
+      "title": "L3 · Диагностика причины",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 80
+      },
+      "panels": []
+    },
+    {
+      "id": 19,
+      "title": "Ошибки общей зависимости QWEN",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 81
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (upstream, status) (rate(upstream_requests_total{upstream=\"qwen\",status=~\"4..|5..|canceled\"}[5m]))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{upstream}} · {{status}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "title": "Загрузка CPU / RAM",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 81
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "guard_cpu_utilization_ratio{guard=~\"$guard\"}",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} CPU",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "guard_memory_utilization_ratio{guard=~\"$guard\"}",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} RAM",
+          "refId": "B"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "title": "GPU · инстансы гардрейла",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 81
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "guard_gpu_utilization_ratio{guard=~\"$guard\"}",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} / {{gpu_instance}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 38,
+      "title": "Judge · исход и итоговое решение",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 89
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (guard,judge_result,final_decision) (increase(proxy_decisions_total{guard=~\"$guard\",judge_result=~\"true|false|error\"}[5m]))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} · {{judge_result}} → {{final_decision}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "title": "Qwen · общая задержка, мс",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 89
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "1000 * histogram_quantile(0.5, sum by (le) (rate(upstream_request_duration_seconds_bucket{upstream=\"qwen\"}[5m])))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "p50",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "1000 * histogram_quantile(0.95, sum by (le) (rate(upstream_request_duration_seconds_bucket{upstream=\"qwen\"}[5m])))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "p95",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "1000 * histogram_quantile(0.99, sum by (le) (rate(upstream_request_duration_seconds_bucket{upstream=\"qwen\"}[5m])))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "p99",
+          "refId": "C"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 40,
+      "title": "GPU · средняя и максимальная загрузка",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 97
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg by (guard) (guard_gpu_utilization_ratio{guard=~\"$guard\"})",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} · средняя",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "max by (guard) (guard_gpu_utilization_ratio{guard=~\"$guard\"})",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} · максимум",
+          "refId": "B"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 41,
+      "title": "Реплики · динамика",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 97
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "guard_pods_running{guard=~\"$guard\"}",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} running",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "guard_pods_desired{guard=~\"$guard\"}",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} desired",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "guard_pods_ready{guard=~\"$guard\"}",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} ready",
+          "refId": "C"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "title": "Динамика исходных решений · все CI",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 105
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (guard,prompt_injection_decision) (rate(proxy_decisions_total{guard=~\"$guard\"}[5m]))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}} · {{prompt_injection_decision}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 48,
+      "title": "Доля решений с вызовом Judge · все CI",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 105
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "(100 * (sum by (guard) (increase(proxy_decisions_total{guard=~\"$guard\",judge_result=~\"true|false|error\"}[5m])) or 0 * sum by (guard) (increase(proxy_decisions_total{guard=~\"$guard\",final_decision=~\"ALLOW|BLOCK\"}[5m]))) / sum by (guard) (increase(proxy_decisions_total{guard=~\"$guard\",final_decision=~\"ALLOW|BLOCK\"}[5m]))) and (sum by (guard) (increase(proxy_decisions_total{guard=~\"$guard\",final_decision=~\"ALLOW|BLOCK\"}[5m])) > 0) and on () (up{job=\"guardrail-demo\"} == 1)",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{guard}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 49,
+      "title": "HTTP · $object · ответы в секунду",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 113
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (status) (rate(guard_requests_total{guard=\"$object\"}[5m])) or sum by (status) (rate(service_requests_total{service=\"$object\"}[5m]))",
+          "format": "time_series",
+          "range": true,
+          "instant": false,
+          "legendFormat": "HTTP {{status}}",
+          "refId": "A"
+        }
+      ],
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    }
+  ],
+  "refresh": "15s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "guardrails",
+    "v1",
+    "synthetic-data"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "guard",
+        "label": "Гардрейл",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(guard_requests_total, guard)",
+        "query": {
+          "query": "label_values(guard_requests_total, guard)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 0
+      },
+      {
+        "name": "object",
+        "type": "custom",
+        "hide": 2,
+        "query": "GRProxy,QWEN,prompt_injection,toxic,prompt_leak,loop,sdct,authority_control,hallucinations",
+        "current": {
+          "text": "GRProxy",
+          "value": "GRProxy"
+        }
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Guardrails · v1 · health check",
+  "uid": "guardrails-v1",
+  "version": 1,
+  "weekStart": ""
+}

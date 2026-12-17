@@ -1,0 +1,227 @@
+<div id="guard-dash-preview">
+  <header class="g-top"><strong>Гардрейлы</strong><span>Демо-данные · 14:30 UTC</span></header>
+  <div class="g-nav">
+    <nav aria-label="Дашборды">
+      <button data-level="1" type="button">L1 · Обзор</button>
+      <button data-level="2" type="button">L2 · Детали</button>
+      <button data-level="4" type="button">По CI</button>
+      <button data-level="3" type="button">L3 · Диагностика</button>
+    </nav>
+    <div><label>Гардрейл <select class="g-guard"></select></label>
+    <label class="g-ci-control" hidden>CI <select class="g-ci"><option value="">Все CI</option><option>CI-DEMO-01</option><option>CI-DEMO-02</option><option value="unknown">unknown — CI не определён</option></select></label>
+    <label>Период <select class="g-time"><option>1 час</option><option>24 часа</option></select></label></div>
+  </div>
+  <div class="g-main"></div>
+</div>
+<style>
+#guard-dash-preview{--base:#10141c;--panel:#171e29;--line:#303b50;--ink:#eef2f8;--dim:#b3bfd0;--ok:#6dd9af;--warn:#ffd17a;--crit:#ff929d;color-scheme:dark;color:var(--ink);background:var(--base);font:14px/1.45 system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#guard-dash-preview *{box-sizing:border-box}
+#guard-dash-preview .g-top strong,#guard-dash-preview h2,#guard-dash-preview h3,#guard-dash-preview .g-kpi strong{color:var(--ink)}
+#guard-dash-preview .g-top,#guard-dash-preview .g-nav{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#guard-dash-preview .g-top strong{font-size:19px}
+#guard-dash-preview .g-top span,#guard-dash-preview label,#guard-dash-preview small{color:var(--dim)}
+#guard-dash-preview button,#guard-dash-preview select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+#guard-dash-preview select option{color:var(--ink);background:var(--panel)}
+#guard-dash-preview select:disabled{color:var(--dim);opacity:1}
+#guard-dash-preview button[aria-pressed=true]{background:#293e60;border-color:#789fda}
+#guard-dash-preview .g-main{padding:12px}
+#guard-dash-preview .g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-bottom:8px}
+#guard-dash-preview section{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:8px;min-width:0}
+#guard-dash-preview h2,#guard-dash-preview h3{margin:0;padding:7px 10px;font-size:14px}
+#guard-dash-preview .g-scroll{overflow:auto}
+#guard-dash-preview table{background:var(--panel);color:var(--ink);border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+#guard-dash-preview th,#guard-dash-preview td{padding:4px 7px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+#guard-dash-preview th:first-child,#guard-dash-preview td:first-child{text-align:left}
+#guard-dash-preview tbody th,#guard-dash-preview tbody td{color:var(--ink);background:var(--panel)}
+#guard-dash-preview thead th{color:var(--dim);background:var(--panel);font-weight:550}
+#guard-dash-preview tbody th button{border:0;background:transparent;color:#a8cbff;padding:0}
+#guard-dash-preview .g-kpi{padding:8px 10px;margin-bottom:0}
+#guard-dash-preview .g-kpi strong{display:block;font-size:22px;line-height:1.2}
+#guard-dash-preview .g-crit,#guard-dash-preview .g-kpi .g-crit{color:var(--crit)}
+#guard-dash-preview .g-warn,#guard-dash-preview .g-kpi .g-warn{color:var(--warn)}
+#guard-dash-preview .g-ok,#guard-dash-preview .g-kpi .g-ok{color:var(--ok)}
+#guard-dash-preview .g-muted,#guard-dash-preview .g-kpi .g-muted{color:var(--dim)}
+#guard-dash-preview .g-caption{display:flex;justify-content:space-between;gap:6px;padding:0 10px 6px}
+#guard-dash-preview canvas{width:100%;height:78px;display:block}
+#guard-dash-preview .g-lines{padding:0 10px 8px}
+</style>
+<script>
+(() => {
+  const root = document.getElementById("guard-dash-preview");
+  const guards = [
+    {id:"prompt_injection",rps:320,p:[38,89],pods:"8 / 8",gpu:64,b:[4.1,4.2,4.2],judge:true},
+    {id:"toxic",rps:84,p:[23,66],pods:"3 / 3",gpu:52,b:[2.5,2.4,2.5]},
+    {id:"prompt_leak",rps:165,p:[12,27],pods:"4 / 4",gpu:null,b:[1.2,1.1,1.1]},
+    {id:"loop",rps:126,p:[5,16],pods:"2 / 2",gpu:null,b:[5.3,5.1,5.2]},
+    {id:"sdct",rps:141,p:[32,81],pods:"4 / 4",gpu:55,b:[1.0,1.0,0.9],judge:true},
+    {id:"authority_control",rps:0,p:null,pods:"2 / 2",gpu:null,b:null},
+    {id:"hallucinations",rps:62,p:[115,362],pods:"2 / 4",gpu:92,b:[4,6,8],incident:true}
+  ];
+  const dependencies = [
+    {id:"GRProxy", rps:898, latency:"64 / 151 мс · полный запрос", errors5:[0.2,0.3,0.5], errors4:[0.2,0.2,0.3]},
+    {id:"QWEN", rps:35, latency:"330 / 740 мс · upstream", errors5:[0.2,0.2,0.3], errors4:[0.1,0.1,0.1]}
+  ];
+  const ciWarning = {
+    ci:"CI-DEMO-01", guard:0, since:"14:26", end:"14:30", range:0,
+    baseline:[60,1000], windows:[[400,6000],[160,2000],[120,1000]]
+  };
+  const ciSamples = {
+    "CI-DEMO-01":{
+      prompt_injection:ciWarning.windows,
+      toxic:[[24,800],[8,250],[5,150]],
+      prompt_leak:[[15,1500],[5,500],[2,250]],
+      loop:[[30,600],[10,200],[5,100]],
+      sdct:[[6,600],[2,200],[1,100]],
+      authority_control:[[0,0],[0,0],[0,0]]
+    },
+    "CI-DEMO-02":{prompt_injection:[[90,3000],[30,1000],[15,500]],sdct:[[2,200],[1,100],[0,50]]},
+    unknown:{toxic:[[12,600],[4,200],[2,100]]}
+  };
+  const ciRequests5m = {
+    "CI-DEMO-01":{prompt_injection:1010,toxic:151,prompt_leak:254,loop:100,sdct:103,authority_control:0},
+    "CI-DEMO-02":{prompt_injection:504,sdct:50},
+    unknown:{toxic:100}
+  };
+  const main = root.querySelector(".g-main");
+  const guardPicker = root.querySelector(".g-guard");
+  const timePicker = root.querySelector(".g-time");
+  const ciPicker = root.querySelector(".g-ci");
+  const ciControl = root.querySelector(".g-ci-control");
+  let level = 1;
+  let index = 6;
+  guardPicker.innerHTML = guards.map((g,i) => '<option value="'+i+'">'+g.id+'</option>').join("");
+  guardPicker.value = index;
+  const percent = n => n.toLocaleString("ru-RU") + "%";
+  const ciShare = (blocked,total) => total ? percent(Number((100 * blocked / total).toFixed(2))) : "—";
+  const gpu = g => g.gpu === null ? "N/A" : percent(g.gpu);
+  const tone = g => g.incident ? "crit" : g.rps ? "ok" : "muted";
+  const state = g => g.incident ? "CRITICAL" : g.rps ? "OK" : "NO TRAFFIC";
+  const button = (g,i) => '<button type="button" data-guard="'+i+'">'+g.id+' ↗</button>';
+  const errors = (g, code) => !g.rps ? [null,null,null] : g.incident && code === 500 ? [1.1,3.8,6.2] : code === 400 ? [0.2,0.2,0.3] : [0.1,0.1,0.1];
+  function table(title, cols, rows){
+    return '<section><h2>'+title+'</h2><div class="g-scroll"><table><thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>i===0?'<th scope="row">'+v+'</th>':'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></section>';
+  }
+  function kpi(label,value,cls=""){return '<section class="g-kpi"><small>'+label+'</small><strong class="'+cls+'">'+value+'</strong></section>'}
+  function chart(title,unit,last,rising=false){
+    return '<section><h3>'+title+'</h3><div class="g-lines"><canvas aria-label="'+title+' · '+last+' '+unit+'" data-last="'+last+'" data-rise="'+Number(rising)+'"></canvas></div><div class="g-caption"><small>'+(timePicker.selectedIndex ? "Вчера 14:30" : "13:30")+'</small><small>'+last+' '+unit+' · 14:30</small></div></section>';
+  }
+  function numbers(g){
+    return [...errors(g,500),...errors(g,400),...(g.b ?? [null,null,null])].map((n,i)=>n===null?"—":g.incident && i<3?'<strong class="g-'+(n>=5?"crit":"warn")+'">'+percent(n)+'</strong>':percent(n));
+  }
+  function overview(){
+    const serviceStatus = dependencies.map(service=>[service.id,'<strong class="g-ok">OK</strong>',"—",service.rps,service.latency,"—","—"]);
+    const guardStatus = guards.map((g,i)=>[button(g,i),'<strong class="g-'+tone(g)+'">'+state(g)+'</strong>','<span class="g-ok">OK · 14:29:55</span>',g.rps,g.p?g.p.join(" / ")+" мс · upstream":"—",g.pods,gpu(g)]);
+    const serviceErrors = dependencies.map(service=>[service.id,...service.errors5.map(percent),...service.errors4.map(percent),"N/A","N/A","N/A"]);
+    const guardErrors = guards.map((g,i)=>[button(g,i),...numbers(g)]);
+    return '<div class="g-grid">'+kpi("Гардрейлы · статус","6 без тревог · 1 CRIT","g-crit")+kpi("Сбор данных · последний успех","14:29:55","g-ok")+'</div>'+
+      table("Техническое состояние",["Сервис / гардрейл","Статус","Health check","RPS","p50 / p95 · 5 мин","Факт / план","GPU max"],[...serviceStatus,...guardStatus])+
+      table("HTTP-ошибки и итоговый BLOCK",["Сервис / гардрейл","5xx · 30м","10м","5м","4xx · 30м","10м","5м","BLOCK · 30м","10м","5м"],[...serviceErrors,...guardErrors])+
+      table("Активные оповещения",["Объект","Уровень","Начало UTC","Причина"],[
+        [button(guards[6],6),'<strong class="g-crit">CRITICAL</strong>',"14:26","5xx · 6,2% за 5 мин"],
+        ['<button type="button" data-ci-alert="true">'+ciWarning.ci+' · '+guards[ciWarning.guard].id+' ↗</button>','<strong class="g-warn">WARNING</strong>',ciWarning.since,"Итоговый BLOCK · 6% → 12%"]
+      ]);
+  }
+  function details(g){
+    return '<div class="g-grid">'+kpi("Состояние",state(g),"g-"+tone(g))+kpi("Доля 5xx · 5 мин",g.rps?percent(errors(g,500)[2]):"—")+kpi("Задержка upstream · p95",g.p?g.p[1]+" мс":"—")+kpi("Реплики · факт / план",g.pods)+'</div>'+
+      '<div class="g-grid">'+chart("Запросы","RPS",g.rps)+chart("Ответы 5xx","%",errors(g,500)[2]??0,g.incident)+chart("Задержка upstream · p95","мс",g.p?.[1]??0,g.incident)+chart("Итоговый BLOCK","%",g.b?.[2]??0,g.incident)+'</div>'+
+      table("Окна наблюдения",["Метрика","30 мин","10 мин","5 мин"],[["5xx",...numbers(g).slice(0,3)],["4xx",...numbers(g).slice(3,6)],["BLOCK",...numbers(g).slice(6,9)]])+
+      table("Ресурсы",["Гардрейл","Реплики факт / план","GPU max"],[[g.id,g.pods,gpu(g)]]);
+  }
+  function diagnostic(g){
+    const signals = g.incident ? [["14:21","Реплики","Факт 4 → 2 при плане 4"],["14:23","GPU","Максимум 92%"],["14:26","GRProxy · 5xx","CRITICAL · 6,2% за 5 мин"],["14:29","Health check","Последняя проверка успешна"]] :
+      [["14:29","Health check","Последняя проверка успешна"],["14:30","GRProxy",g.rps?"Ошибок выше порогов нет":"Трафика нет"]];
+    const ci = ciPicker.value;
+    const aggregateJudge = [["Первоначальный BLOCK",420],["Judge false",176],["Judge true",231],["BLOCK при ошибке Judge",13]];
+    const demoJudge = [["Первоначальный BLOCK",104],["Judge false",44],["Judge true",57],["BLOCK при ошибке Judge",3]];
+    const hasDemoCI = g.id===guards[ciWarning.guard].id && ci===ciWarning.ci;
+    const judge = g.judge ? table("Judge · "+(ci || "все CI"),["Итог","Событий за 5 минут"],ci ? hasDemoCI ? demoJudge : [["Демо-данных для этой пары нет","—"]] : aggregateJudge) : "";
+    const windows = ciSamples[ci]?.[g.id];
+    const decisions = ci ? table("Итоговые решения · "+ci,["Решение","30 мин","10 мин","5 мин"],windows ? [
+      ["ALLOW",...windows.map(([count,n])=>n-count)],
+      ["BLOCK",...windows.map(([count])=>count)],
+      ["Доля BLOCK",...windows.map(([count,n])=>ciShare(count,n))]
+    ] : [["Демо-данных для этой пары нет","—","—","—"]]) : "";
+    const comparison = hasDemoCI ? ciWarningSummary()+'<div class="g-grid">'+chart("Итоговый BLOCK · "+g.id+" · "+ci,"%",12,true)+'</div>' : "";
+    return table("Хронология · "+g.id+" · общая",["Время","Сигнал","Наблюдение"],signals)+
+      table("Вызовы upstream · "+g.id+" · без разбивки по CI",["Исход","Событий за 5 минут"],[["HTTP 200",Math.round(g.rps*300*(1-(errors(g,500)[2]??0)/100))],["HTTP 503",g.incident?1101:0],["Отмена",g.incident?52:0]])+comparison+decisions+judge;
+  }
+  function ciWarningSummary(){
+    const [blocked,total] = ciWarning.windows[2];
+    const [baselineBlocked,baselineTotal] = ciWarning.baseline;
+    return '<div class="g-grid">'+kpi("Демо-предупреждение",guards[ciWarning.guard].id,"g-warn")+
+      kpi("База · 13:55–14:25 UTC",ciShare(baselineBlocked,baselineTotal)+" · "+baselineBlocked+"/"+baselineTotal)+
+      kpi("Последние 5 мин · 14:25–"+ciWarning.end+" UTC",ciShare(blocked,total)+" · "+blocked+"/"+total)+'</div>';
+  }
+  function ciOverview(){
+    const ci = ciPicker.value;
+    const samples = ciSamples[ci] ?? {};
+    const hasWarning = ci===ciWarning.ci;
+    const rows = guards.map((g,i)=>{
+      const windows = samples[g.id];
+      const [blocked,total] = windows?.[2] ?? [0,0];
+      const state = hasWarning && i===ciWarning.guard ? '<strong class="g-warn">WARNING · BLOCK</strong>' :
+        !windows ? "Нет данных" : total ? "Без предупреждений" : "Нет трафика";
+      const link = '<button type="button" data-ci-guard="'+i+'">'+g.id+' ↗</button>';
+      const shares = windows?.map(([count,n])=>n ? ciShare(count,n)+" · "+count+"/"+n : "—") ?? ["—","—","—"];
+      return [link,state,ciRequests5m[ci]?.[g.id] ?? "—",windows ? total-blocked : "—",windows ? blocked : "—",...shares];
+    });
+    return (hasWarning ? ciWarningSummary() : "")+
+      table("Гардрейлы для "+ci,["Гардрейл","Оповещение / данные","Запросы · 5м","ALLOW · 5м","BLOCK · 5м","Доля BLOCK · 30м","10м","5м"],rows)+
+      '<small>4xx, 5xx и задержка по CI пока недоступны в экспорте GRProxy.</small>';
+  }
+  function paint(){
+    root.querySelectorAll("canvas").forEach(canvas=>{
+      const w=canvas.clientWidth,h=canvas.clientHeight, dpr=window.devicePixelRatio || 1;
+      if(!w || !h)return;
+      canvas.width=w*dpr;canvas.height=h*dpr;
+      const ctx=canvas.getContext("2d");
+      ctx.scale(dpr,dpr);
+      ctx.strokeStyle="#303b50";
+      for(let y=12;y<h;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+      const last=Number(canvas.dataset.last), increase=canvas.dataset.rise==="1";
+      const pattern=increase?[.15,.18,.18,.17,.22,.35,.82,.71,.96,1]:[.86,.94,.9,1.05,.95,1.03,.96,1];
+      const data=timePicker.selectedIndex?[.88,.82,.9,.96,.93,.97,...pattern]:pattern;
+      ctx.strokeStyle=increase?"#ff929d":"#73b3ff";
+      ctx.lineWidth=2;ctx.beginPath();
+      data.forEach((v,i)=>{
+        const x=2+(w-4)*i/(data.length-1),y=h-4-(last?v:0)*(h-12)/1.15;
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)
+      });
+      ctx.stroke();
+    });
+  }
+  function render(){
+    root.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.level)===level)));
+    guardPicker.disabled=level===1 || level===4;
+    ciControl.hidden=level!==3 && level!==4;
+    ciPicker.options[0].disabled=level===4;
+    if(level===4 && !ciPicker.value)ciPicker.value=ciWarning.ci;
+    main.innerHTML=level===1 ? overview() : level===2 ? details(guards[index]) : level===4 ? ciOverview() : diagnostic(guards[index]);
+    paint();
+  }
+  root.addEventListener("click",event=>{
+    const trigger=event.target.closest("button");
+    if(!trigger)return;
+    if(trigger.dataset.level)level=Number(trigger.dataset.level);
+    if(trigger.dataset.guard!==undefined){index=Number(trigger.dataset.guard);guardPicker.value=index;level=2}
+    if(trigger.dataset.ciAlert){
+      index=ciWarning.guard;
+      guardPicker.value=index;
+      ciPicker.value=ciWarning.ci;
+      timePicker.selectedIndex=ciWarning.range;
+      level=4;
+    }
+    if(trigger.dataset.ciGuard!==undefined){
+      index=Number(trigger.dataset.ciGuard);
+      guardPicker.value=index;
+      level=3;
+    }
+    render();
+  });
+  guardPicker.addEventListener("change",()=>{index=Number(guardPicker.value);render()});
+  ciPicker.addEventListener("change",render);
+  timePicker.addEventListener("change",render);
+  new ResizeObserver(paint).observe(root);
+  render();
+})();
+</script>

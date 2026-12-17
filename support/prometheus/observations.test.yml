@@ -1,0 +1,63 @@
+rule_files:
+  - observations.yml
+evaluation_interval: 15s
+tests:
+  - name: Interrupted health recovery and zero running replicas
+    interval: 15s
+    input_series:
+      - series: 'up{job="guardrail-demo"}'
+        values: '1x5 0 1x12'
+      - series: 'guard_healthcheck_success{guard="toxic"}'
+        values: '0x2 1x16'
+      - series: 'guard_healthcheck_last_run_timestamp_seconds{guard="toxic"}'
+        values: '0+15x18'
+      - series: 'guard_pods_running{guard="toxic"}'
+        values: '0x21'
+      - series: 'guard_pods_desired{guard="toxic"}'
+        values: '2x21'
+      - series: 'guard_rollout_in_progress{guard="toxic"}'
+        values: '0x21'
+    promql_expr_test:
+      - expr: 'last_over_time(gr:confirmed{signal="health-check-failed"}[7d])'
+        eval_time: 3m30s
+        exp_samples:
+          - labels: 'gr:confirmed{guard="toxic",signal="health-check-failed",hold="30"}'
+            value: 2
+      - expr: 'last_over_time(gr:confirmed{signal="health-check-failed"}[7d])'
+        eval_time: 3m45s
+        exp_samples:
+          - labels: 'gr:confirmed{guard="toxic",signal="health-check-failed",hold="30"}'
+            value: 0
+      - expr: 'gr:level{signal="ready-replicas-deficit"}'
+        eval_time: 1m
+        exp_samples:
+          - labels: 'gr:level{guard="toxic",signal="ready-replicas-deficit",hold="300"}'
+            value: 1
+  - name: Percentage sample gate and exclusive severity
+    interval: 15s
+    input_series:
+      - series: 'up{job="guardrail-demo"}'
+        values: '1x60'
+      - series: 'guard_requests_total{guard="loop",status="500"}'
+        values: '0+1x20 20+0x40'
+      - series: 'guard_requests_total{guard="loop",status="200"}'
+        values: '0+19x20 380+0x24 380+19x16'
+    promql_expr_test:
+      - expr: 'gr:level{signal="http-5xx"}'
+        eval_time: 5m
+        exp_samples:
+          - labels: 'gr:level{guard="loop",signal="http-5xx",hold="120"}'
+            value: 2
+      - expr: 'gr:level{signal="http-5xx"}'
+        eval_time: 10m
+        exp_samples: []
+      - expr: 'last_over_time(gr:confirmed{signal="http-5xx"}[7d])'
+        eval_time: 12m
+        exp_samples:
+          - labels: 'gr:confirmed{guard="loop",signal="http-5xx",hold="120"}'
+            value: 2
+      - expr: 'last_over_time(gr:confirmed{signal="http-5xx"}[7d])'
+        eval_time: 15m
+        exp_samples:
+          - labels: 'gr:confirmed{guard="loop",signal="http-5xx",hold="120"}'
+            value: 0

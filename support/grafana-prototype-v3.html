@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гардрейлы · Дежурная смена · v3</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1117;--panel:#171b23;--line:#303744;--muted:#acb8ca;--ink:#edf1f8;--link:#91c5ff;--green:#73e0b0;--yellow:#ffcc75;--red:#ff8993;--accent:#ffac59}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1800px;margin:auto;padding:0 16px}
+header{padding-top:10px}
+h1,h2,h3,p{margin:0}h1{font-size:18px}h2{font-size:14px;font-weight:600}h3{font-size:13px}small,.dim,label{color:var(--muted);font-size:12px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input{font:inherit;background:#202733;border:1px solid #414b5b;color:var(--ink);padding:5px 9px;border-radius:5px;max-width:100%}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--link)}
+:focus-visible{outline:2px solid #ffc981;outline-offset:2px}
+.bar,.controls,nav,.line,.events a,.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar,.head{justify-content:space-between}
+.brand{display:flex;gap:9px;align-items:center}
+.mark{color:var(--accent);width:25px;height:25px}
+.bar{margin-bottom:7px}.controls{gap:7px}label{display:flex;gap:6px;align-items:center}select{font-size:13px}
+nav{gap:0}nav a{padding:7px 12px;color:var(--muted);border-bottom:2px solid transparent;font-weight:550}
+nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+section,.notice,.events,.mini{border:1px solid var(--line);background:var(--panel);border-radius:6px;margin-bottom:9px;min-width:0}
+.head{padding:7px 11px}.notice{padding:10px 12px}
+.events{overflow:hidden}.events a{padding:6px 11px;color:var(--ink);font-size:13px;border-left:3px solid currentColor}
+.events a+a{border-top:1px solid var(--line)}.events a:hover{background:#242d3b;text-decoration:none}
+.events a.crit{border-left-color:var(--red)}.events a.warn{border-left-color:var(--yellow)}.events a.wait{border-left-color:var(--link)}
+.events b{min-width:82px}.events time{color:var(--muted)}.action{margin-left:auto;color:var(--link)}
+.ok{color:var(--green)}.warn{color:var(--yellow)}.crit{color:var(--red)}.wait{color:var(--link)}
+.scroll{overflow:auto}table{border-collapse:separate;border-spacing:0;white-space:nowrap;width:100%;font-size:13px;text-align:right}
+th,td{padding:5px 10px;border-top:1px solid #2a3240}
+th{font-weight:550;color:var(--muted);font-size:12px}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
+thead th{background:#1b222e!important}tbody tr:hover td,tbody tr:hover th{background:#263244}
+td:first-child a{font-weight:500;display:block}tr[data-href]{cursor:pointer}
+tr.highlight td{background:#332c20}tr.danger td{background:#322127}
+th.group,td.group{border-left:1px solid #394355}th[colspan]{text-align:center}
+.compact th,.compact td{padding:4px 11px}
+.compact .head{padding:6px 11px}
+.compact thead th{padding-top:3px;padding-bottom:3px}
+.charts,.split,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:9px}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.mini,.charts section,.split section{margin:0}.mini{padding:10px 12px}.mini strong{display:block;font-size:19px;margin-top:3px}
+.chart svg{display:block;width:100%;height:auto}.chart text{fill:#b5c3d6;font-size:11px}
+.chart .readout{color:var(--ink);font-size:12px}.chart .head{min-height:44px}
+.gridline{stroke:var(--line)}.series{fill:none;stroke-width:2;stroke-linejoin:round}.cursor{stroke:#b0bbcd;stroke-dasharray:3 3}
+summary{cursor:pointer;color:var(--link)}details{padding:10px 12px}li{margin:5px 0}
+.note{padding:6px 11px 9px;color:var(--muted);font-size:12px}.event-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px}.event-summary small{flex:1;min-width:220px}.events{max-height:calc(100vh - 210px);overflow:auto}.signal-focus{color:var(--yellow);font-size:12px}
+#copy,.jump{font-size:12px}.jump{color:var(--link);margin-left:auto}#linkbox{width:100%;margin-bottom:8px}footer{margin:7px 0 16px}
+@media(min-width:1050px) and (max-height:820px){
+.compact td,.compact th{padding:2px 9px}.compact table{font-size:12px}.compact .head{padding:4px 9px}
+.compact section,.compact .events{margin-bottom:6px}.events a{padding:4px 9px}
+}
+@media(max-width:850px){.charts,.split{grid-template-columns:1fr}main,header{padding-inline:7px}nav a{padding:7px}label{flex-wrap:wrap}th,td{font-size:12px}.events a{gap:5px 10px}nav{font-size:13px}.controls{max-width:100%}}
+@media(max-width:510px){.events .action{margin-left:0;width:100%}td:first-child,th:first-child{width:134px;min-width:134px;max-width:134px;white-space:normal;overflow-wrap:anywhere}.controls{gap:5px}.bar{gap:6px}.brand{flex-wrap:wrap}nav a{padding:6px 5px}}
+.event-summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;min-height:44px}
+.event-summary small{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap-table td,.wrap-table th{white-space:normal;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+.capacity-controls{padding:10px 12px}.selected-signal{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow) inset}
+#switch-note:not([hidden]){position:fixed;bottom:12px;right:12px;max-width:90vw;background:var(--panel);border:1px solid var(--line);z-index:5}
+@media(max-width:600px){.event-summary{grid-template-columns:auto 1fr}.event-summary small{grid-column:1/-1;grid-row:2}.wrap-table td:first-child,.wrap-table th:first-child{position:static}}
+</style>
+<header>
+<div class="bar"><div class="brand"><svg class="mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 23 6v7q-1 7-10 11Q4 20 3 13V6Z"/><path d="M5 13h5l2-5 3 10 2-5h4"/></svg><h1>Гардрейлы</h1><small>Демо · v3</small><small id="stamp"></small></div>
+<div class="controls"><label>Инкремент <select id="increment"><option value="1">v1</option><option value="2">v2</option><option value="3">v3</option></select></label><label>Сценарий <select id="scene"><option value="steady">Штатная работа</option><option value="incident">Два инцидента</option><option value="many">Много предупреждений</option><option value="local">Только WARNING по CI</option><option value="missing">Потеря метрик</option><option value="wait">Проверка восстановления</option><option value="normal">Восстановлено</option><option value="readyZero">Нет Ready-подов</option><option value="latency">Рост полной задержки</option><option value="qwen">Отказ Qwen</option><option value="health">Сбой health check</option><option value="dual">Два ЦОД · Active-Active</option><option value="geoLoss">Потеря ЦОД-1</option><option value="growth">Рост нагрузки · прогноз</option><option value="shortHistory">Недостаточная история</option></select></label><button id="copy">Ссылка на экран</button></div></div>
+<input id="linkbox" hidden readonly aria-label="Ссылка на выбранный экран">
+<div class="bar"><nav aria-label="Экраны"></nav><div class="controls">
+<label id="siteBox">ЦОД <select id="site"><option value="all">Все ЦОД</option><option value="a">ЦОД-1</option><option value="b">ЦОД-2</option></select></label><label id="guardBox">Гардрейл <select id="guard"></select></label><label id="ciBox">CI <select id="ci"></select></label>
+<label>Графики <select id="period"><option value="1">1 час</option><option value="24">24 часа</option></select></label>
+</div></div>
+</header>
+<main id="content"></main><p id="switch-note" class="note" role="status" hidden></p>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const guards=[
+  ["prompt_injection",320,38,89,8,64,4.2,true],
+  ["toxic",84,23,66,3,52,2.5,false],
+  ["prompt_leak",165,12,27,4,null,1.1,false],
+  ["loop",126,5,16,2,null,5.2,false],
+  ["sdct",141,32,81,4,55,1,true],
+  ["authority_control",0,6,16,2,null,0,false],
+  ["hallucinations",62,55,114,4,65,4,false]
+].map(([name,rps,median,p95,plan,gpu,block,judge],i)=>({name,rps,median,p95,plan,gpu,block,judge,i}));
+const clients=["CI-DEMO-01","CI-DEMO-02","unknown"];
+const names=guards.map(g=>g.name);
+const screens={overview:"L1 · Обзор",details:"L2 · Детали",consumer:"По CI",diagnosis:"L3 · Диагностика",ideas:"Как работать",feasibility:"Реализуемость",events:"События",geo:"Георезерв",forecast:"Прогноз ресурсов",comparison:"Сравнение инкрементов"};
+const sceneOptions=Array.from($("scene").options,o=>({value:o.value,text:o.textContent}));
+const sceneLevel={local:2,dual:3,geoLoss:3,growth:3,shortHistory:3};
+const screenLevel={consumer:2,geo:3,forecast:3};
+const dualScenes=["dual","geoLoss"];
+const level=()=>Number(state.increment);
+const dual=()=>dualScenes.includes(state.scene);
+const siteName=()=>state.site==="a"?"ЦОД-1":state.site==="b"?"ЦОД-2":dual()?"Оба ЦОД":"ЦОД-1";
+const signals={gpu:"GPU",replicas:"Реплики",ready:"Реплики",health:"Health check",telemetry:"Сбор метрик","4xx":"Ошибки","5xx":"Ошибки",block:"Итоговые решения",latency:"GRProxy · полный запрос",qwen:"QWEN"};
+const allowed=(item,increment,levels)=>(levels[item]||1)<=Number(increment);
+const label=c=>c==="unknown"?"Без CI":c;
+$("guard").innerHTML=names.map(n=>'<option>'+n+'</option>').join("");
+$("ci").innerHTML='<option value="all">Все CI</option>'+clients.map(c=>'<option value="'+c+'">'+label(c)+'</option>').join("");
+let state,now,data,missing,outage;
+const fmt=(n,d=0)=>n==null?"—":n.toLocaleString("ru-RU",{maximumFractionDigits:d});
+const pct=(n,total)=>total?100*n/total:null;
+const percent=n=>n==null?"—":fmt(n,2)+"%";
+const clock=m=>new Date(Date.UTC(2026,11,17,14,30+m)).toISOString().slice(11,16);
+const stamp=m=>(m < -870?"16.12":"17.12")+" · "+clock(m)+" UTC";
+const mark=(s,k)=>'<b class="'+k+'">'+s+'</b>';
+const arrow=' <span aria-hidden="true">›</span>';
+function getState(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  const pick=(k,options,fallback)=>options.includes(q.get(k))?q.get(k):fallback;
+  return normalize({
+    increment:pick("increment",["1","2","3"],"1"),page:pick("page",Object.keys(screens),"overview"),
+    scene:pick("scene",sceneOptions.map(o=>o.value),"steady"),period:pick("period",["1","24"],"1"),
+    guard:pick("guard",names,names[6]),ci:pick("ci",["all",...clients],"all"),signal:pick("signal",Object.keys(signals),""),
+    site:pick("site",["all","a","b"],"all"),horizon:pick("horizon",["7","30","90"],"90"),
+    history:pick("history",["active","closed"],"active"),eventGuard:pick("eventGuard",names,""),scope:pick("scope",["ci"],""),
+    resolved:pick("resolved",["1"],"")
+  });
+}
+function normalize(next){
+  if(!allowed(next.page,next.increment,screenLevel))next.page="overview";
+  if(!allowed(next.scene,next.increment,sceneLevel))next.scene="steady";
+  if(!dualScenes.includes(next.scene))next.site="all";
+  if(next.increment==="1"){
+    next.ci="all";
+    next.scope="";
+    if(next.signal==="block")next.signal="";
+  }
+  if(next.page==="overview"||next.page==="details")next.ci="all";
+  if(next.page==="consumer"&&next.ci==="all")next.ci=clients[0];
+  if(next.increment==="1")next.history="active";
+  return next;
+}
+function url(change){
+  const next=normalize({...state,...change});
+  return "#"+new URLSearchParams(next).toString();
+}
+function link(text,change){return '<a href="'+url(change)+'">'+text+arrow+'</a>'}
+const sum=(list,fn)=>list.reduce((acc,row)=>acc+fn(row),0);
+const crowded=()=>state.scene==="many";
+const spike=(t,start)=>t>=start&&t<=0;
+const affected=g=>g.i===6&&outage;
+const ciTrouble=()=>["incident","local","many","missing"].includes(state.scene)&&!offline();
+const offline=()=>state.scene==="geoLoss"&&state.site==="a";
+const lost=g=>offline()||(g.i===6&&missing);
+
+const active=()=>now===0;
+const clientMissing=(g,c)=>g.i===6&&c===clients[0];
+const traffic=g=>g.i===5&&["local","many"].includes(state.scene)?21:g.rps;
+const guardName=()=>guards.find(g=>g.name===state.guard);
+function minute(g,t){
+  const original=Math.round(traffic(g)*60*(1+0.07*Math.sin(t*.51+g.i)+0.04*Math.sin(t*.12)));
+  const n=offline()&&t>=-10?0:dual()&&state.site!=="all"&&!(state.scene==="geoLoss"&&t>=-10)
+    ?(state.site==="a"?Math.floor(original*.55):Math.ceil(original*.45)):original;
+  const qwenDown=state.scene==="qwen"&&spike(t,-8)&&g.judge;
+  const bad=affected(g)&&spike(t,-6);
+  const reduced=affected(g)&&spike(t,-9);
+  const gpuHot=affected(g)&&spike(t,-7);
+  const e4=Math.round(n*(crowded()&&g.i===2&&t>=-14?.053:.002));
+  const e5=Math.round(n*(qwenDown?.072:bad?.062:crowded()&&g.i===4&&t>=-12?.014:.001));
+  const decisions=n-e4-e5;
+  const blockRate=affected(g)&&spike(t,-4)?6.5:g.block;
+  const blocks=Math.round(decisions*blockRate/100);
+  const parts=[];
+  let remaining=decisions,remainingBlocked=blocks,remainingErrors=e4+e5;
+  for(let i=0;i<clients.length;i++){
+    const c=clients[i],last=i===clients.length-1;
+    let count=last?remaining:Math.floor(decisions*[.08,.24,.63][i]);
+    if(clientMissing(g,c))count=0;
+    if(g.i===0&&i===0)count=Math.min(remaining,200);
+    if(g.i===4&&i===1)count=10;
+    let blocked=Math.min(count,remainingBlocked,Math.round(count*blockRate/100));
+    if(g.i===0&&i===0)blocked=Math.min(count,remainingBlocked,ciTrouble()&&(spike(t,-7)||(missing&&t>0))?32:12);
+    if(last)blocked=remainingBlocked;
+    const errors=last?remainingErrors:Math.min(remainingErrors,Math.round((e4+e5)*count/(decisions||1)));
+    remainingErrors-=errors;
+    const calls=g.judge?Math.min(count,Math.round(blocked*1.5)):0;
+    const failed=qwenDown?Math.min(blocked,Math.floor(calls*.68)):Math.floor(calls*.005+((t%10+10)%10)/10);
+    const confirmed=g.judge?Math.max(0,Math.round(blocked*.65)-failed):0;
+    parts.push({requests:count+errors,count,blocked,calls,failed,confirmed,overruled:calls-confirmed-failed,direct:blocked-confirmed-failed});
+    remaining-=count;remainingBlocked-=blocked;
+  }
+  const factor=1+Math.sin(t*.48)*.06;
+  const middle=Math.round((bad?115:g.median)*factor);
+  const slow=Math.round((bad?362:g.p95)*(1+.08*Math.sin(t*.77)));
+  const hot=crowded()&&g.gpu!==null&&[0,1].includes(g.i)&&t>=-12;
+  const peak=g.gpu==null?null:Math.round((gpuHot?92:hot?86:g.gpu)+3*Math.sin(t*.34));
+  const plan=g.plan*(dual()&&state.site==="all"?2:1);
+  const pods=offline()&&t>=-10?0:reduced?2:plan;
+  const ready=(["health","readyZero"].includes(state.scene)&&g.i===2&&t>=-6)?0:crowded()&&g.i===1&&t>=-11?1:pods;
+  const check=state.scene==="health"&&g.i===2&&t>=-6?"fail":"ok";
+  const devices=peak===null?[]:Array.from({length:pods},(_,j)=>peak-j*3);
+  const lengths= Math.round(500+g.i*85+75*Math.sin(t*.23));
+  const measured= Math.round(n*(g.i===1?.2:.98));
+  return {t,n,e4,e5,cpu:Math.min(96,Math.round(22+n/300)),ram:38+g.i*5,canceled:Math.round(n*.00025),decisions,blocks,parts,devices,plan,pods,ready,check,peak,middle,slow,tail:Math.round(slow*1.48),lengths,measured};
+}
+let loadedScene;
+function build(){
+  const key=state.scene+"/"+state.site;
+  if(loadedScene===key)return;
+  loadedScene=key;
+  now={incident:0,many:0,local:0,missing:2,wait:6,normal:7}[state.scene]??0;
+  outage=["incident","missing","wait","normal"].includes(state.scene);missing=state.scene==="missing";
+  data=guards.map(g=>Array.from({length:1475},(_,i)=>minute(g,now-1474+i)));
+}
+const recent=(g,size=5,offset=0)=>data[g.i].slice(-size-offset,offset?-offset:undefined);
+const end=g=>data[g.i].at(-1);
+const windows=[30,10,5];
+function stats(rows){
+  const total=k=>sum(rows,r=>r[k]);
+  return {n:total("n"),canceled:total("canceled"),e4:total("e4"),e5:total("e5"),count:total("decisions"),blocked:total("blocks"),measured:total("measured")};
+}
+function byCI(rows,c){
+  const parts=rows.flatMap(r=>c==="all"?r.parts:[r.parts[clients.indexOf(c)]]);
+  const result={};
+  for(const key of Object.keys(parts[0]??end(guards[0]).parts[0]))result[key]=sum(parts,x=>x[key]);
+  return result;
+}
+const share=x=>pct(x.blocked,x.count);
+const ratios=x=>[pct(x.e5,x.n),pct(x.e4,x.n),share(x)];
+function table(title,heads,rows,subtitle="",className=""){
+  const header=heads.map((h,i)=>'<th scope="col">'+h+'</th>').join("");
+  return '<section class="'+className+'"><div class="head"><h2>'+title+'</h2><small>'+subtitle+'</small></div><div class="scroll"><table><thead><tr>'+header+'</tr></thead><tbody>'+rows.map(row=>{
+    const route=String(row[0]).match(/href="([^"]+)"/);
+    return '<tr class="'+(row.shade||"")+'"'+(route?' data-href="'+route[1]+'"':"")+'>'+row.map((v,i)=>'<td class="'+(className==="percentages"&&[1,4,7].includes(i)?"group":"")+'">'+v+'</td>').join("")+'</tr>';
+  }).join("")+'</tbody></table></div></section>';
+}
+function boxed(title,body){return '<section class="notice"><h2>'+title+'</h2>'+body+'</section>'}
+function kpis(values){return '<div class="metrics">'+values.map(([k,v])=>'<div class="mini"><small>'+k+'</small><strong>'+v+'</strong></div>').join("")+'</div>'}
+const elapsed=()=>state.scene==="wait"?mark("Норма 1 из 2 мин","wait"):mark("Восстановлено","ok");
+function healthValue(row){
+  return row.check==="fail"?mark("Отказ","crit")+" · "+clock(row.t):mark("OK","ok")+" · "+clock(row.t);
+}
+const isActive=e=>e.style==="crit"||e.style==="warn";
+function alertItems(){
+  const items=[];
+  function add(style,obj,reason,since,change,cta="Открыть L2"){
+    items.push({severity:{crit:"CRITICAL",warn:"WARNING",wait:"ПРОВЕРКА",ok:"ЗАКРЫТО"}[style],
+      style,id:obj,reason,since,change:{ci:"all",signal:"",resolved:"",...change},cta});
+  }
+  for(const g of guards){
+    const row=end(g),s=stats(recent(g)),target={page:"details",guard:g.name};
+    const sustained=(minutes,test)=>Array.from({length:minutes+1},(_,i)=>i).every(test);
+    if(lost(g)){
+      if(!offline())add("crit",g.name,"Нет метрик запросов · восстановление не подтверждено","14:32",{...target,signal:"telemetry"},"Проверить сбор");
+    }else{
+      for(const [index,name,warn,crit] of [[0,"5xx",1,5],[1,"4xx",5,20]]){
+        const over=limit=>sustained(2,i=>{
+          const x=stats(recent(g,5,i));
+          return x.n>=100&&ratios(x)[index]>=limit;
+        });
+        if(over(warn)){
+          const critical=over(crit);
+          let offset=0;
+          while(offset<20&&sustained(2,i=>{
+            const x=stats(recent(g,5,i+offset+1));
+            return x.n>=100&&ratios(x)[index]>=(critical?crit:warn);
+          }))offset++;
+          add(critical?"crit":"warn",g.name+" · "+name,percent(ratios(s)[index])+" за 5 мин · порог "+(critical?crit:warn)+"%",clock(now-offset),{...target,signal:name});
+        }
+      }
+    }
+    if(!offline()&&sustained(5,i=>recent(g,1,i)[0].peak>80))
+      add("warn",g.name+" · GPU","Максимум "+percent(row.peak)+" · выше 80% не менее 5 минут",clock(now-(crowded()?7:2)),{...target,signal:"gpu"});
+    if(!offline()&&sustained(5,i=>{const r=recent(g,1,i)[0];return r.pods<r.plan}))
+      add("warn",g.name+" · реплики",row.pods+" из "+row.plan+" · ниже плана не менее 5 минут",clock(now-(missing?6:4)),{...target,signal:"replicas"});
+    if((crowded()||state.scene==="readyZero")&&row.ready<row.pods)
+      add("warn",g.name+" · Ready",row.ready+" готов из "+row.pods+" запущенных · тестовое событие","14:24",{...target,signal:"ready"});
+    if(row.check==="fail")
+      add("crit",g.name+" · Health check","Последняя проверка завершилась отказом · тестовое событие","14:24",{...target,signal:"health"});
+  }
+  if(state.scene==="latency"||state.scene==="qwen"){
+    const [p50,p95]=fullLatency(now);
+    add("crit","GRProxy · полное время","p50 "+p50+" мс / p95 "+p95+" мс · пределы 100 / 200 мс","14:26",{page:"overview",signal:"latency"},"График GRProxy");
+  }
+  if(state.scene==="qwen"){
+    const q=serviceRows()[2][1];
+    add("crit","Qwen · ошибки",percent(pct(q.e5,q.n))+" вызовов с ошибкой за 5 минут","14:26",{page:"diagnosis",guard:"prompt_injection",signal:"qwen"},"Диагностика Judge");
+  }
+  if(level()>=2&&ciTrouble()){
+    const guard=guards[0],ci=clients[0],current=byCI(recent(guard),ci),base=byCI(recent(guard,30,5),ci);
+    add("warn",ci+" · "+guard.name,"BLOCK · "+percent(share(base))+" → "+percent(share(current))+" · общий "+percent(share(stats(recent(guard)))),"14:27",{page:"consumer",ci,guard:guard.name,signal:"block"},"Все гардрейлы CI");
+  }
+  if(outage&&now>=6)add(now===6?"wait":"ok","hallucinations · 5xx",
+    "В норме с 14:35 · "+(now===6?"1 из 2 минут":"восстановлено в 14:37 · 7 мин"),"14:30",
+    {page:"diagnosis",guard:"hallucinations",signal:"5xx",resolved:"1"},"Хронология");
+  if(level()>=3&&dual()){
+    const risk=geoRows().filter(r=>r.style!=="ok"&&r.style!=="none").sort((a,b)=>a.margin-b.margin)[0];
+    if(risk)add(risk.style,"Георезерв · "+risk.object,"После "+risk.direction+" запас "+percent(risk.margin),"14:30",{page:"geo"},"Георезерв");
+    if(state.scene==="geoLoss")add("crit","ЦОД-1","Площадка недоступна с 14:20 · поток направлен в ЦОД-2","14:20",{page:"geo",site:"all"},"Георезерв");
+  }
+  if(level()>=3&&state.scene==="growth"){
+    const risk=forecastRows().filter(r=>r.days!==null&&r.days<=90).sort((a,b)=>a.days-b.days)[0];
+    if(risk)add(risk.days<=30?"crit":"warn","Прогноз · "+risk.object,"До рабочего предела "+fmt(risk.days,1)+" дн.","14:30",{page:"forecast"},"Прогноз");
+  }
+  return items;
+}
+
+function eventRows(items){
+  return '<div class="events">'+items.map(e=>'<a class="'+e.style+'" href="'+url(e.change)+'">'+mark(e.severity,e.style)+'<strong>'+e.id+'</strong><span>'+e.reason+'</span><time>'+e.since+' UTC</time><span class="action">'+e.cta+' →</span></a>').join("")+'</div>';
+}
+function activeEvents(){
+  return alertItems().filter(isActive).sort((a,b)=>Number(b.style==="crit")-Number(a.style==="crit")||a.since.localeCompare(b.since));
+}
+function events(){
+  const items=activeEvents(),first=items[0],crit=items.filter(e=>e.style==="crit").length;
+  const counts=mark(crit+" CRITICAL","crit")+" · "+mark((items.length-crit)+" WARNING","warn");
+  const featured=first?link(first.id+" · "+first.since+" UTC",first.change):alertItems().some(e=>e.style==="wait")?"Проверка восстановления":"Нет активных событий";
+  return '<section class="event-summary" aria-label="Сводка событий"><strong>'+counts+'</strong><small>'+featured+'</small>'+link("Все события",{page:"events",history:"active",eventGuard:"",scope:""})+'</section>';
+}
+function eventList(){
+  const history=state.history==="closed";
+  const allowedScope=e=>(!state.eventGuard||e.change.guard===state.eventGuard)&&(!state.scope||e.change.ci!=="all");
+  const items=(history?alertItems().filter(e=>e.style==="ok"):[...activeEvents(),...alertItems().filter(e=>e.style==="wait")]).filter(allowedScope);
+  return '<div class="head"><h2>'+(history?"История завершённых инцидентов":"Активные события")+'</h2>'+link("Вернуться к L1",{page:"overview"})+'</div>'+
+    (level()>=2?'<p class="note">'+link("Активные",{history:"active"})+'　'+link("История",{history:"closed"})+'</p>':"")+
+    (state.eventGuard?'<p class="note">Гардрейл '+state.eventGuard+' · '+link("Сбросить фильтры",{eventGuard:"",scope:""})+'</p>':"")+
+    (items.length?eventRows(items):boxed("Список пуст",history?"У сценария нет завершённых инцидентов.":"Активных событий для выбранного фильтра нет."));
+}
+function status(g){
+  if(lost(g))return mark("Нет данных","crit");
+  const serviceEvents=activeEvents().filter(e=>e.change.guard===g.name&&e.change.page==="details");
+  if(serviceEvents.length)return mark(serviceEvents[0].severity,serviceEvents[0].style);
+  if(affected(g)&&now===6)return elapsed();
+  return traffic(g)?mark("OK","ok"):"Нет трафика";
+}
+
+const serviceLink=g=>link(g.name,{page:"details",guard:g.name});
+const serviceRows=()=>windows.map(w=>{
+  const rows=guards.filter(g=>!lost(g)).flatMap(g=>recent(g,w));
+  const totals=stats(rows),qwen=byCI(rows,"all");
+  return [{...totals,count:0},{n:qwen.calls,e4:0,e5:qwen.failed,count:0}];
+});
+function fullLatency(t){
+  const high=["latency","qwen"].includes(state.scene)&&spike(t,-8);
+  return [high?112:64,(high?238:136)+Math.round(9*Math.sin(t*.38))+(outage&&spike(t,-6)?15:0)];
+}
+function platformTrends(){
+  const rows=recent(guards[0],Number(state.period)*60+1).map(({t})=>{
+    const values=guards.map(g=>data[g.i][1474+t-now]);
+    const total=stats(values);
+    return {t,...total,latency:fullLatency(t)[1]};
+  });
+  return '<div class="charts">'+graph("GRProxy · нагрузка","RPS",rows,[["Поток",r=>missing&&r.t>0?null:r.n/60]])+
+    graph("GRProxy · ошибки","%",rows,[["5xx",r=>missing&&r.t>0?null:pct(r.e5,r.n)],["4xx",r=>missing&&r.t>0?null:pct(r.e4,r.n)]])+
+    graph("GRProxy · полный запрос","мс",rows,[["p95",r=>missing&&r.t>0?null:r.latency]])+
+    graph("Гардрейлы · все решения","%",rows,[["BLOCK",r=>missing&&r.t>0?null:share(r)]])+'</div>';
+}
+function overview(){
+  const services=serviceRows();
+  const statusRows=["GRProxy","QWEN"].map((n,i)=>[n,offline()?"Нет данных":missing?"Частичные данные":(["latency","qwen"].includes(state.scene)&&(!i||state.scene==="qwen"))?mark("CRITICAL","crit"):mark("OK","ok"),"—","—",fmt(services[2][i].n/300,1),i?"330 / 740 · вызов":fullLatency(now).join(" / ")+" · полный","—","—","—","—"]);
+  const ratioRows=["GRProxy","QWEN"].map((n,i)=>[n,...errorCells(services.map(r=>r[i]))]);
+  for(const g of guards){
+    const row=end(g),isLost=lost(g);
+    const ciAlert=g.i===0&&ciTrouble()?link(mark("1 WARNING","warn"),{page:"consumer",ci:clients[0],guard:g.name}):"—";
+    const cells=[serviceLink(g),status(g),ciAlert,healthValue(row),isLost?"—":fmt(stats(recent(g)).n/300,1),
+      isLost||!traffic(g)?"—":latency(recent(g))+" · вызов",
+      row.pods<row.plan?mark(row.pods+" / "+row.plan,"warn"):row.pods+" / "+row.plan,
+      row.ready<row.plan?mark(row.ready,"warn"):row.ready,
+      row.peak==null?"N/A":row.peak>80?mark(percent(row.peak),"warn"):percent(row.peak),
+      g.judge?percent(pct(byCI(recent(g),"all").calls,stats(recent(g)).count)):"N/A"];
+    if(lost(g)||affected(g)&&active())cells.shade="danger";
+    statusRows.push(cells);
+    ratioRows.push([serviceLink(g),...errorCells(isLost?null:windows.map(w=>stats(recent(g,w))))]);
+  }
+  const headers=["Сервис / гардрейл",...["5xx","4xx","BLOCK"].flatMap(k=>windows.map(w=>k+" · "+w+"м"))];
+  const cols=["Сервис / гардрейл","Сервис","По CI","Health check","RPS · 5м","p50 / p95 · 5м, мс","Факт / план","Ready","GPU max","Judge · 5м"];
+  const visible=(col,i)=>i!==2||level()>=2;
+  return events()+table("Техническое состояние",cols.filter(visible),statusRows.map(row=>row.filter(visible)),
+    siteName()+" · "+(offline()?"Площадка недоступна":missing?"Сбор неполный":"Сбор актуален")+" · "+clock(now)+" UTC")+
+    table("HTTP-ошибки и итоговые решения",headers,ratioRows,"Три скользящих окна · на "+clock(now)+" UTC","percentages")+
+    '<footer class="dim">Перцентили оценочные. Вызов гардрейла и полное время обработки GRProxy показаны отдельно. '+(missing?"Сводка GRProxy и QWEN исключает отсутствующий поток.":"")+'</footer>'+platformTrends();
+}
+function errorCells(groups){
+  if(!groups)return Array(9).fill("—");
+  return [0,1,2].flatMap(k=>groups.map(group=>{
+    const v=ratios(group)[k];
+    if(k===2&&!group.count&&group.n)return "N/A";
+    return v!=null&&k<2&&v>=[1,5][k]?mark(percent(v),v>=[5,20][k]?"crit":"warn"):percent(v);
+  }));
+}
+function ciState(g,c){
+  if(lost(g)||clientMissing(g,c))return "Нет данных";
+  const x=byCI(recent(g),c);
+  if(!traffic(g))return "Нет трафика";
+  if(!x.count)return "Нет решений";
+  if(x.count<100)return mark("Мало данных","warn");
+  if(g.i===0&&c===clients[0]&&ciTrouble())return mark("WARNING · BLOCK","warn");
+  if(g.i===0&&c===clients[0]&&now>=6)return mark("Восстановлено","ok");
+  return "Без тревог";
+}
+function others(g,c){
+  const list=clients.filter(v=>v!==c&&v!=="unknown"&&!clientMissing(g,v)).map(v=>byCI(recent(g),v));
+  return {count:sum(list,v=>v.count),blocked:sum(list,v=>v.blocked)};
+}
+const fraction=x=>x.count?percent(share(x))+' <small>('+fmt(x.blocked)+'/'+fmt(x.count)+')</small>':"—";
+function ciInfo(g,c){
+  const current=byCI(recent(g),c),base=byCI(recent(g,30,5),c);
+  return kpis([["BLOCK · "+clock(now-35)+"–"+clock(now-5),fraction(base)],["BLOCK · "+clock(now-5)+"–"+clock(now),fraction(current)],["Другие известные CI · 5м",fraction(others(g,c))],["Общий BLOCK · 5м",percent(share(stats(recent(g))))]]);
+}
+function consumer(){
+  const c=state.ci;
+  const rows=guards.map(g=>{
+    const noData=lost(g)||clientMissing(g,c);
+    const x=byCI(recent(g),c);
+    const target=link(g.name,{page:"diagnosis",guard:g.name,ci:c});
+    const counts=windows.map(w=>fraction(byCI(recent(g,w),c)));
+    const cells=[target,ciState(g,c),...(noData?Array(7).fill("—"):[fmt(x.requests),fmt(x.count-x.blocked),fmt(x.blocked),...counts,percent(share(others(g,c)))])];
+    if(g.i===0&&c===clients[0]&&ciTrouble())cells.shade="highlight";
+    return cells;
+  });
+  const marked=c===clients[0];
+  return '<div class="head"><h2>'+label(c)+' · 7 гардрейлов</h2><small>Период для перехода в L3 · '+stamp(now-state.period*60)+' — '+stamp(now)+'</small></div>'+
+    (marked?boxed("prompt_injection · "+ciState(guards[0],c),"Доля итоговых BLOCK и объём решений. База — предшествующие 30 минут.")+ciInfo(guards[0],c):"")+
+    table("Решения для "+label(c),["Гардрейл","Состояние CI","Запросы · 5м","ALLOW · 5м","BLOCK · 5м","BLOCK · 30м","10м","5м","Другие CI · 5м"],rows,"В скобках — BLOCK / все решения")+
+    '<p class="note">Сравнение исключает выбранный CI и запросы без CI. Для малой выборки принят демонстрационный минимум 100 решений. HTTP-статусы и задержки доступны только по гардрейлу.</p>';
+}
+const palette=["#80bdff","#ffd17f","#f894a7","#64d1b3"];
+let charts=[];
+function graph(title,unit,rows,series){
+  const id=charts.length;
+  const points=rows;
+  const x=i=>48+500*i/(points.length-1);
+  const values=series.map(([name,fn])=>points.map(r=>state.page!=="overview"&&lost(guardName())&&(offline()?r.t>=-10:r.t>0)&&!r.resource?null:fn(r)));
+  const max=Math.max(...values.flat().filter(Number.isFinite),.01);
+  const top=unit==="%"&&max>90?100:Math.ceil(max*1.1*(max<2?10:1))/(max<2?10:1);
+  const y=v=>120-102*v/top;
+  const legend=series.map(([n],i)=>'<span style="color:'+palette[i]+'">'+n+'</span>').join(" · ");
+  let shapes="";
+  for(let i=0;i<3;i++){
+    const v=top*i/2;
+    shapes+='<line class="gridline" x1="48" x2="548" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="43" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,2)+'</text>';
+  }
+  for(let k=0;k<5;k++){
+    const i=Math.round((points.length-1)*k/4);
+    shapes+='<text x="'+x(i)+'" y="139" text-anchor="middle">'+clock(points[i].t)+'</text>';
+  }
+  if(state.page!=="overview"&&affected(guardName())&&state.period==="1"){
+    for(const [t,text] of [[-9,"Реплики 4 → 2"],[-6,"Рост 5xx"],[0,"CRITICAL"]]){
+      const px=x(t-points[0].t);
+      shapes+='<line x1="'+px+'" x2="'+px+'" y1="12" y2="120" stroke="#ffac59" stroke-opacity=".62" stroke-dasharray="2 4"><title>'+clock(t)+' · '+text+'</title></line>';
+    }
+  }
+  values.forEach((ys,j)=>{
+    let path="";
+    ys.forEach((v,i)=>{if(v!=null)path+=(i===0||ys[i-1]==null?"M":"L")+x(i)+","+y(v)+" "});
+    shapes+='<path class="series" stroke="'+palette[j]+'" d="'+path+'"/>';
+  });
+  const allEmpty=values.flat().every(v=>v==null);
+  charts.push({points,values,series,x,unit});
+  return '<section class="chart"><div class="head"><h2>'+title+' · '+unit+'</h2><small>'+legend+'</small></div>'+
+    (allEmpty?'<p class="note">Нет наблюдений за период</p>':'<svg role="img" aria-label="'+title+'" data-plot="'+id+'" viewBox="0 0 580 148">'+shapes+'<line class="cursor" x1="548" x2="548" y1="12" y2="120"/></svg><div class="note readout"></div>')+'</section>';
+}
+function syncCharts(i){
+  document.querySelectorAll("[data-plot]").forEach(svg=>{
+    const chart=charts[svg.dataset.plot],ix=i??chart.points.length-1;
+    const cursor=svg.querySelector(".cursor");
+    for(const key of ["x1","x2"])cursor.setAttribute(key,chart.x(ix));
+    svg.nextElementSibling.textContent=stamp(chart.points[ix].t)+" · "+chart.series.map(([label],j)=>label+" "+fmt(chart.values[j][ix],2)).join(" / ")+" "+chart.unit;
+  });
+}
+function timeline(g){
+  const count=Number(state.period)*60;
+  return recent(g,count+1).map(r=>{
+    const rows=data[g.i].slice(1470+r.t-now,1475+r.t-now);
+    return {...r,totals:stats(rows),window:rows};
+  });
+}
+function incident(g){
+  if(state.resolved==="1"&&affected(g)&&now>=7)return boxed("Событие завершено","Рост 5xx с 14:24. Алерт активен с 14:30, восстановление подтверждено в 14:37 UTC. Ниже показан период события.");
+  if(!affected(g))return "";
+  return boxed("Состояние инцидента",missing?"Потеря метрик запросов с 14:31. Данные о ресурсах и health check поступают отдельно. Последняя оценка 5xx в 14:30 — 6,2%. Проверить сбор и повторно оценить исходный симптом.":active()?"5xx ≥ 5% за 5 минут · порог превышен с 14:28 · CRITICAL с 14:30 UTC. Проверить доступную мощность.":"5xx ниже 1% с 14:35 UTC · "+elapsed());
+}
+function resources(g,rows){
+  const samples=rows.map(r=>({...r,resource:true}));
+  return [
+    graph("Реплики","шт.",samples,[["План",r=>r.plan],["Факт",r=>r.pods],["Готовы",r=>r.ready]]),
+    g.gpu==null?boxed("GPU","Для этого гардрейла GPU не используется."):graph("Загрузка GPU","%",samples,[["Макс.",r=>r.peak],["Средняя",r=>sum(r.devices,d=>d)/r.devices.length]])
+  ];
+}
+// Синтетическая выборка времени вызова для прототипа. Вес каждой группы задан долей запросов.
+function samples(r){
+  const times=[r.middle*.6,r.middle,(r.middle+r.slow)/2,r.slow,r.tail,r.tail*1.3];
+  let prev=0;
+  return [.25,.5,.8,.95,.99,1].map((p,i)=>{
+    const target=Math.ceil(r.n*p),weight=target-prev;
+    prev=target;
+    return [Math.round(times[i]),weight];
+  });
+}
+function latency(rows){
+  const list=rows.flatMap(samples).sort((a,b)=>a[0]-b[0]),n=sum(rows,r=>r.n);
+  return [.5,.95].map(p=>{
+    let seen=0;
+    return list.find(([,count])=>(seen+=count)>=p*n)[0];
+  }).join(" / ");
+}
+function heatmap(g,rows){
+  const size=Number(state.period),bins=[25,50,100,200,400,Infinity];
+  const colors=["#272e39","#26486a","#2f719a","#45a6bf","#7ccdae","#fbc971"];
+  const labels=["≤ 25","25–50","50–100","100–200","200–400","> 400"];
+  const title="Распределение времени вызова · мс";
+  if(!traffic(g))return boxed(title,"Нет наблюдений за период");
+  let svg="";
+  labels.forEach((v,j)=>svg+='<text x="72" y="'+(130-j*21)+'" text-anchor="end">'+v+'</text>');
+  for(let i=0;i<60;i++){
+    const slice=rows.slice(1+i*size,1+(i+1)*size);
+    const gap=offline()&&slice.some(r=>r.t>=-10)||lost(g)&&slice.some(r=>r.t>0);
+    const counts=bins.map(()=>0);
+    for(const [ms,n] of slice.flatMap(samples))counts[bins.findIndex(b=>ms<=b)]+=n;
+    const total=sum(counts,x=>x),start=slice[0].t-1,interval=clock(start)+"–"+clock(start+size);
+    counts.forEach((v,j)=>{
+      const share=pct(v,total);
+      const color=gap?"#513744":colors[[0,5,15,30,50,100].findIndex(x=>share<=x)];
+      svg+='<rect x="'+(80+i*16)+'" y="'+(116-j*21)+'" width="15" height="20" fill="'+color+'"><title>'+interval+' UTC · '+labels[j]+' мс · '+(gap?"Неполные данные":fmt(v)+" из "+fmt(total)+" · "+percent(share))+'</title></rect>';
+    });
+    if(i%10===0)svg+='<text x="'+(80+i*16)+'" y="153" text-anchor="middle">'+clock(start)+'</text>';
+  }
+  return '<section class="chart"><div class="head"><h2>'+title+'</h2><small>Демо · шаг '+size+' мин · UTC</small></div><div class="scroll"><svg style="min-width:720px" viewBox="0 0 1080 160" role="img" aria-label="'+title+'">'+svg+'<text x="1040" y="153" text-anchor="middle">'+clock(now)+'</text></svg></div><div class="note">Доля вызовов в диапазоне · '+colors.map((color,i)=>'<span style="display:inline-block;background:'+color+';width:14px;height:10px"></span> '+["0%","до 5%","до 15%","до 30%","до 50%","> 50%"][i]).join("　")+(lost(g)?" · бордовый — неполные данные":"")+'</div></section>';
+}
+const jump='<button type="button" class="jump">Действия дежурного ↓</button>';
+function details(g){
+  const timelineRows=timeline(g),s=stats(recent(g)),r=end(g),lostData=lost(g);
+  const summary=windows.map(w=>{
+    const x=stats(recent(g,w));
+    return [w+" мин",...(lostData?Array(7).fill("—"):[fmt(x.n),fmt(x.e4)+" · "+percent(ratios(x)[1]),fmt(x.e5)+" · "+percent(ratios(x)[0]),fmt(x.canceled),fmt(x.count-x.blocked),fmt(x.blocked),percent(share(x))])];
+  });
+  const countCI=clients.filter(c=>c!=="unknown"&&byCI(recent(g),c).requests).length;
+  const ciRows=[...clients].sort((a,b)=>byCI(recent(g),b).requests-byCI(recent(g),a).requests).map(c=>{
+    const x=byCI(recent(g),c);
+    return [link(label(c),{page:"diagnosis",ci:c}),ciState(g,c),...(clientMissing(g,c)||lostData?["—","—","—"]:[fmt(x.requests/300,2),fmt(x.count),fraction(x)])];
+  });
+  const plots=[
+    graph("Ошибки · окно 5 мин","%",timelineRows,[["5xx",r=>ratios(r.totals)[0]],["4xx",r=>ratios(r.totals)[1]]]),
+    graph("Время вызова","мс",timelineRows,[["p50",r=>r.n?r.middle:null],["p95",r=>r.n?r.slow:null],["p99",r=>r.n?r.tail:null]]),
+    graph("Запросы","RPS",timelineRows,[["Все",r=>r.n/60],["4xx",r=>r.e4/60],["5xx",r=>r.e5/60]]),
+    graph("Итоговые решения · окно 5 мин","%",timelineRows,[["BLOCK",r=>share(r.totals)]]),
+    ...resources(g,timelineRows)
+  ];
+  return '<div class="head"><h2>'+g.name+' · '+status(g)+'</h2>'+(state.signal?'<span class="signal-focus">Выбранный сигнал · '+state.signal+'</span>':"")+jump+link("Диагностика всех CI",{page:"diagnosis",ci:"all"})+'</div>'+incident(g)+
+    table("Масштаб отклонения",["Период","HTTP-ответы","4xx","5xx","Отмены вызовов","ALLOW","BLOCK","Доля BLOCK"],summary,"Окна заканчиваются в "+clock(now)+" UTC")+
+    (affected(g)&&state.period==="1"?'<p class="note">Метки UTC　14:21 · сокращение реплик　14:24 · рост 5xx　14:30 · CRITICAL</p>':"")+
+    '<div class="charts">'+plots.join("")+'</div>'+
+    (level()>=2?table("Потребители · "+(lostData?"нет данных":countCI+" активных CI · без CI "+percent(pct(byCI(recent(g),"unknown").requests,s.n))),["CI","Статус","RPS · 5м","Решений · 5м","BLOCK · 5м"],ciRows,"Переход к диагностике пары"):"")+
+    kpis([["Поды · факт / план",r.pods+" / "+r.plan],["Ready",r.ready],["Health check",healthValue(r)],...(level()>=2?[["CPU / RAM",r.ready?percent(r.cpu)+" / "+percent(r.ram):"—"],["Измерена длина · 5м",lostData?"—":percent(pct(s.measured,s.n))],["Длина p50 / p95 · последняя минута",lostData||!s.measured?"—":fmt(r.lengths)+" / "+fmt(r.lengths*3)+" симв."],["RPS на Ready · 5м",lostData?"—":(r.ready?fmt(s.n/sum(recent(g),v=>v.ready*60),1):"—")]]:[]),["GPU по инстансам",r.devices.map(percent).join(" · ")||"N/A"]])+heatmap(g,timelineRows)+instruction(g);
+}
+function instruction(g){
+  const local=state.ci!=="all";
+  const actions=lost(g)?[
+    "Проверить сбор GRProxy и свежесть обязательных рядов. Уточнить доступность маршрута по независимому сигналу.",
+    "Передать разработке и DevOps имя источника, время последнего измерения и прежний симптом. Приостановить расширение потока.",
+    "После восстановления сбора проверить полноту окна, затем повторно проверить исходное нарушение."
+  ]:local?[
+    "Сравнить долю BLOCK и объём решений этого CI с базой и остальными потребителями. Проверить, менялся ли состав запросов.",
+    "Сверить первоначальные решения, ошибки Judge и итоговые BLOCK. При жалобе на качество передать разрешённые примеры разработке и DS.",
+    "Проверить тот же CI после исправления. Для подтверждения восстановления нужны две минуты достоверной нормы."
+  ]:[
+    "Сверить начало роста ошибок с RPS, числом готовых реплик и нагрузкой GPU. Проверить события раскатки.",
+    "Передать разработке источник и тип ошибок, период, масштаб и ссылку на экран. При дефиците ресурсов подключить DevOps.",
+    "После исправления проверить исходное окно. Потеря данных или повторное нарушение прерывает отсчёт двух минут нормы."
+  ];
+  return '<section><details open><summary>Действия дежурного · '+g.name+'</summary><ol>'+actions.map(a=>'<li>'+a+'</li>').join("")+'</ol><small>Демо-инструкция · контакты и регламент эскалации определяются в рабочем контуре.</small></details></section>';
+}
+function diagnosis(g){
+  const c=state.ci,local=c!=="all",x=byCI(recent(g),c),s=stats(recent(g)),r=end(g);
+  const title=g.name+" / "+(local?label(c):"Все CI");
+  const unavailable=lost(g)||clientMissing(g,c);
+  let html='<div class="head"><h2>'+title+' · '+(local?ciState(g,c):status(g))+'</h2>'+jump+link(local?"Все гардрейлы CI":"Детали гардрейла",{page:local?"consumer":"details"})+'</div>';
+  if(local&&c===clients[0]&&g.i===0)html+=boxed("Итоговые BLOCK · "+label(c)+(ciTrouble()?" · WARNING с 14:27 UTC":" · без тревог"),"Демо-правило по CI · рост вдвое при разнице от 1 п. п. · выдержка 2 минуты. Сравнение последних 5 минут с предшествующими 30 минутами.");
+  if(!local)html+=incident(g);
+  if(unavailable)html+=boxed("Нет данных по выбранному потоку",lost(g)?"Сбор прерван. Предыдущее нарушение остаётся открытым.":"Для этой пары отсутствует разметка CI в демонстрационном наборе.");
+  else if(!x.count)html+=boxed("Нет трафика","Нет наблюдений для оценки долей и задержки.");
+  else{
+    if(local)html+=ciInfo(g,c);
+    const parts=windows.map(w=>{
+      const v=byCI(recent(g,w),c);
+      return [w+" мин",fmt(v.count),fmt(v.count-v.blocked),fmt(v.blocked),percent(share(v)),g.judge?fraction({count:v.count,blocked:v.calls}):"N/A"];
+    });
+    html+=table("Решения · "+title,["Окно","Всего","ALLOW","BLOCK","Доля BLOCK","Вызовы Judge / решения"],parts);
+    const rows=timeline(g);
+    const series=[["BLOCK",v=>share(byCI(v.window,c))]];
+    if(local)series.push(["Все потоки",v=>share(v.totals)]);
+    html+='<div class="charts">'+graph("Доля BLOCK · 5 мин","%",rows,series)+graph("Объём решений · 5 мин","шт.",rows,[["Решения",v=>byCI(v.window,c).count]])+'</div>';
+    if(g.judge)html+=table("Сверка Judge · "+title,["Исходный BLOCK","Направлено Judge","Отменено","Подтверждено","Ошибка → BLOCK","BLOCK без Judge","Итоговый BLOCK"],
+      [[x.calls+x.direct,x.calls,x.overruled,x.confirmed,x.failed,x.direct,x.blocked]],"5 мин · подтверждено + ошибки + без Judge");
+  }
+  html+='<div class="head"><h2>Общие данные · '+g.name+'</h2><small>Все CI · без разбивки по потребителям</small></div>';
+  const events=[];
+  if(affected(g)){
+    events.push(["14:21","Реплики","4 → 2 при плане 4 · вне раскатки"],["14:23","GPU","Максимум выше 80%"],["14:24","Запросы","Рост ошибок и задержки"],["14:26","Реплики","WARNING · дефицит 5 мин"],["14:28","GPU","WARNING · выше 80% в течение 5 мин"],["14:30","5xx для hallucinations","CRITICAL · порог 5% превышен 2 мин"]);
+    if(missing)events.push(["14:31","Телеметрия","Потеря метрик"],["14:32","Мониторинг","CRITICAL · нет данных минуту"]);
+    if(now>=6)events.push(["14:31","Реплики","4 из 4 · GPU в норме"],["14:35","5xx","Начало проверки восстановления"],[clock(now),"Состояние",elapsed()]);
+  }
+  events.push([clock(now),"Health check",healthValue(r)]);
+  if(events.length)html+=table("Хронология",["UTC","Сигнал","Наблюдение"],events,stamp(now));
+  if(!lost(g)&&s.n){
+    const canceled=s.canceled;
+    html+=table("Ошибки и отмены вызовов · 5 минут",["Источник","Тип","Событий"],[[g.name,"unexpected_status · HTTP 503",fmt(s.e5)],[g.name,"canceled · отмена",fmt(canceled)]],"Отмены учтены отдельно от HTTP-ответов");
+  }
+  html+=table("Реплики и ускорители",["План","Факт","Ready","GPU по инстансам"],[[r.plan,r.pods,r.ready,r.devices.map((v,i)=>"GPU "+(i+1)+" · "+percent(v)).join(" / ")||"N/A"]]);
+  if(g.judge)html+=table("QWEN · все вызывающие гардрейлы",["RPS · 5м","p50 · мс","p95 · мс","p99 · мс"],[[fmt(serviceRows()[2][1].n/300,1),330,740,1060]],"Общая зависимость · без фильтра по CI");
+  html+='<div class="charts">'+resources(g,timeline(g)).join("")+'</div>';
+  return html+instruction(g);
+}
+function howto(){
+  const cards=[
+    ["L1 · Обзор","За несколько секунд понять, есть ли проблема, какой сервис или гардрейл затронут и насколько срочно действовать. Начинайте здесь при дежурстве. Сначала читайте активные оповещения сверху вниз, затем смотрите техническое состояние и три окна ошибок и BLOCK. В «Событиях» откройте нужный сигнал. Технический алерт ведёт к графику или проверке доступности. Если тревог нет, проверьте свежесть сбора и состояния без трафика."],
+    ["L2 · Детали","Оценить масштаб проблемы одного гардрейла и установить, когда началось отклонение. Выберите гардрейл и сравните на общей шкале времени ошибки, задержку, поток, решения и доступные ресурсы. Таблица окон показывает число событий и долю. Тепловая карта показывает распределение задержки. Метки помогают сопоставить симптомы с изменениями подов и GPU. Затем переходите в L3 для выбранного гардрейла."],
+    ["По CI","Найти проблему отдельного потребителя, даже если общий показатель гардрейла выглядит нормально. Выберите CI и просмотрите все семь гардрейлов. Сравните его BLOCK и объём решений с предыдущим интервалом, другими CI и общей долей. Учитывайте состояния «мало данных», «нет трафика» и «нет данных». Выберите строку затронутого гардрейла, чтобы открыть диагностику пары."],
+    ["L3 · Диагностика","Проверить возможную причину для выбранного гардрейла. Сверьте исходные и итоговые решения, Judge, ошибки, историю событий и ресурсы. Используйте хронологию для проверки последовательности. После исправления следите за исходным симптомом и подтверждайте восстановление по окну нормы."],
+    ["Принципы организации","Сверху вниз — от срочности к подробностям. На каждом уровне один главный вопрос и следующий понятный переход. Время и выбранный объект сохраняются при переходах. Число показывается вместе с долей и знаменателем, если это важно для вывода. Нулевое значение, отсутствие трафика и потеря метрик различаются. Общий сигнал не скрывает локальное предупреждение по CI. Общие и отфильтрованные данные подписаны отдельно."]
+  ];
+  return '<h2>Как пользоваться экранами</h2><p class="note">Рабочий маршрут: заметить сигнал → оценить масштаб → найти источник → проверить восстановление.</p><div class="split">'+cards.filter(([title])=>level()>=2||title!=="По CI").map(([title,text])=>'<section><div class="head"><h2>'+title+'</h2></div><p class="note">'+text+'</p></section>').join("")+'</div><section><div class="head"><h2>Быстрые переходы</h2></div><div class="note">'+link("К обзору L1",{page:"overview"})+'　'+link("Открыть L2 по текущему гардрейлу",{page:"details"})+'　'+(level()>=2?link("Открыть «По CI»",{page:"consumer"}):"")+'　'+link("Открыть L3",{page:"diagnosis"})+'</div></section><p class="note">Это памятка к демонстрационному прототипу. Сами пороги и демонстрационные данные не являются подтверждёнными правилами промышленного мониторинга.</p>';
+}
+function feasibility(){
+  const rows=[
+    ["L1 · HTTP ошибки GRProxy", "Да","proxy_requests_total с status: прирост и доли за 30/10/5 минут."],
+    ["L1 · HTTP ошибки гардрейлов","Да","guard_requests_total с guard и status. Доступны число и процент ответов."],
+    ["L1 · BLOCK по гардрейлу и CI","Да","proxy_decisions_total с guard, agent/client и final_decision. Нужно использовать прирост счётчика."],
+    ["L1 · полная задержка GRProxy p50/p95","Частично","proxy_request_duration_seconds есть, но только общий ряд. Нет фильтра guard; точность p95 ограничена границами гистограммы. TODO границы 200 мс зафиксирован в спека."],
+    ["L1 · QWEN ошибки и задержка","Частично","upstream_requests_total и upstream_request_duration_seconds имеют upstream=qwen. Источник общий, без метки вызывающего гардрейла."],
+    ["L1 · состояние health check","Нет","В снимке нет результата и свежести health check по каждому гардрейлу. TODO на экспорт уже записан в спецификацию."],
+    ["L1 · активные оповещения","Частично","Grafana умеет строить список по правилам. Демонстрационные пороги не являются настроенными правилами, а CI правило требует согласования."],
+    ["L2 · ошибки и поток по гардрейлу","Да","guard_requests_total по guard/status."],
+    ["L2 · задержка upstream гардрейла","Да","upstream_request_duration_seconds по upstream, совпадающему с именем гардрейла."],
+    ["L2 · задержка полного запроса по гардрейлу","Нет","Нужна гистограмма полного времени с меткой guard. Текущая proxy_request_duration_seconds агрегирована."],
+    ["L2 · ALLOW/BLOCK по времени и CI","Да","proxy_decisions_total с guard, agent, final_decision. Учитывать unknown и сбросы счётчика."],
+    ["L2 · тепловая карта задержки","Частично","Upstream histogram пригодна по гардрейлу. Гистограмма полного запроса подходит только для всей GRProxy. Необходимо проверить реальные bucket, scrape и retention."],
+    ["L2 · длина сообщений","Да","guard_message_length_chars histogram с guard. Метрики имеют count, sum и buckets."],
+    ["L2 · поды факт, план, Ready","Нет в снимке","Нужны kube-state-metrics по Deployment/StatefulSet, namespace и workload каждого гардрейла. План масштабирования не равен исходному плану раскатки."],
+    ["L2 · загрузка GPU по инстансам","Нет в снимке","Нужен GPU exporter с устойчивой меткой workload/guard и идентификатором устройства."],
+    ["L2 · RPS на Ready-под","Частично","Числитель есть. Нужен актуальный ряд числа Ready-подов из Kubernetes."],
+    ["По CI · семь гардрейлов и доли решений","Да","Метка agent присутствует, но в предоставленном снимке большинство series имеет client=unknown. Проверить, какая метка является CI по контракту."],
+    ["По CI · сравнение с базой","Да для расчёта","Можно сравнить прирост счётчика в неперекрывающихся окнах. CI alert rule ещё не согласовано."],
+    ["По CI · HTTP ошибки и latency","Нет","Для разреза agent нужны метки agent/CI в HTTP counters и histogram полного времени."],
+    ["L3 · источник и тип ошибок","Да","proxy_errors_total имеет source и type. Для хронологии развертываний нужны внешние события."],
+    ["L3 · сверка Judge","Да, частично","proxy_decisions_total содержит prompt_injection_decision, judge_result и final_decision. Проверить взаимоисключающие исходы, отмены и равенство сумм с потоком решений."],
+    ["L3 · QWEN RPS и p50/p95/p99","Частично","Upstream counter и histogram дают агрегаты QWEN. В снимке нет вызывающего guard, поэтому разделить нагрузку между гардами нельзя."],
+    ["L3 · рестарты, релизы, логи и трейсы","Нет в снимке","Нужны Kubernetes события/метрики рестартов, маркеры deployment и ссылки на доступные логи и traces."]
+  ];
+  const blocks=[
+    ["Из уже опубликованного","HTTP статус и ошибки по гардрейлу; общий HTTP GRProxy; upstream ошибки и задержки по upstream; финальные решения BLOCK/ALLOW; первичные решения и Judge; CI/agent метки; длина сообщений."],
+    ["Добавить или подключить","Health check: результат и timestamp для каждого guard. Полное время запроса с меткой guard. Bucket 200 мс и нужная точность в proxy/upstream histograms. Kubernetes: fact/desired/ready replicas и связь workload с guard. GPU utilization по workload и устройству. HTTP статусы и полное время с меткой CI, если они нужны в CI dashboard."],
+    ["Подтвердить контрактом и стендом","Как agent соотносится с CI и почему client часто unknown. Соответствие upstream ↔ guard. Состав знаменателя HTTP и final decisions. Суммы Judge и исключение контрольного трафика. Частоту обновления и срок хранения рядов. Доступность метрик per guard, deployment и GPU в целевом Prometheus."]
+  ];
+  rows.push(["L1/L2 · Ready","Подключить","kube_deployment_status_replicas_ready. В пилотном контуре проверить сопоставление workload и guard."],
+    ["События · история","Проверить источник","История состояния и журнал уведомлений проверяются отдельно."],
+    ["Георезерв","Демо","Площадка, состояние маршрута, RPS и измеренная мощность в каждом направлении."],
+    ["Прогноз ресурсов","Демо","История нагрузки, профиль стоимости запроса, мощность и смена конфигурации."]);
+  return capacityCalculator()+'<h2>Реализуемость виджетов в Grafana</h2><p class="note">Оценка сверена со снимком support/proxy_metrics.txt. «Да» означает, что ряд присутствует в снимке. Это ещё не подтверждает наличие полного временного ряда, корректность меток, частоту обновления или права доступа в целевом Grafana.</p>'+table("Проверка по экранам",["Экран / виджет","Оценка","Основание и ограничение","Инкремент"],rows.map(r=>[...r,metricStage(r[0])]),"Да · метрика есть　Частично · есть ограничения　Нет · метрики нет","wrap-table")+'<div class="split">'+blocks.map(([title,text])=>'<section><div class="head"><h2>'+title+'</h2></div><p class="note">'+text+'</p></section>').join("")+'</div><p class="note">Названия предлагаемых метрик — описание требуемых данных, не утверждённые имена Prometheus. В снимке proxy_request_duration_seconds нет меток, а upstream_request_duration_seconds разделяется только по upstream. Информация о GPU и Kubernetes берётся из отдельного источника и в данном снимке отсутствует.</p>';
+}
+function geoRows(){
+  const switching=state.scene==="geoLoss";
+  const services=guards.map((g,i)=>[g.name,g.rps||21,Math.round((g.rps||21)*(i===6?1.12:1.55)),Math.round((g.rps||21)*(i===6?.84:1.35)),g.plan])
+    .concat([["GRProxy",898,1300,1200,3],["QWEN",35,52,48,2]]);
+  return services.flatMap(([object,rps,capacityA,capacityB,pods])=>{
+    const a=switching?0:Math.round(rps*.55),b=rps-a;
+    return [["ЦОД-1 → ЦОД-2",capacityB,pods],["ЦОД-2 → ЦОД-1",switching?0:capacityA,switching?0:pods]].map(([direction,capacity,ready])=>{
+      const margin=capacity?100*(capacity-rps)/capacity:capacity===0? -100:null;
+      const style=margin===null?"none":margin<0?"crit":margin<20?"warn":"ok";
+      return {object,direction,a,b,rps,capacity,ready,margin,style};
+    });
+  });
+}
+function geo(){
+  if(!dual())return boxed("Георезерв вводится","Действует один ЦОД. Для проверки целевой схемы выберите сценарий «Два ЦОД · Active-Active» или «Потеря ЦОД-1».");
+  const rows=geoRows().map(r=>[r.object,r.direction,r.a,r.b,r.ready,r.rps,r.capacity,fmt(r.capacity-r.rps)+" RPS",
+    r.capacity?mark(percent(r.margin),r.style):mark("Дефицит · мощность 0","crit")]);
+  return boxed("Active-Active · модель переключения",state.scene==="geoLoss"?"ЦОД-1 недоступен. ЦОД-2 принимает весь поток.":"Оба ЦОД принимают трафик. Для каждого направления показан расчёт при потере площадки.")+
+    table("Мощность принимающего ЦОД",["Сервис","Направление","RPS ЦОД-1","RPS ЦОД-2","Ready","RPS после переноса","Предел RPS","Остаток","Запас"],rows,"Демонстрационные пределы при соблюдении задержки и ошибок.")+
+    '<p class="note">WARNING при запасе от 0 до 20% без включения 20%. CRITICAL при дефиците. Qwen учитывается как общая зависимость.</p>';
+}
+function forecastRows(){
+  const geoLimits=dual()?geoRows():[];
+  return [...guards.map(g=>[g.name,g.rps||21,g.gpu===null?"CPU / Ready":"GPU"]),["GRProxy",898,"CPU"],["QWEN",35,"GPU"]].map(([object,peak,resource],i)=>{
+    const comparable=geoLimits.filter(r=>r.object===object);
+    const limit=comparable.length?Math.min(...comparable.map(r=>r.capacity)):Math.round(peak*(i===6?1.2:1.5));
+    const slope=state.scene==="growth"?peak*[.012,.003,.001,.004,.009,0,.01,.004,.008][i]:0;
+    const days=state.scene==="shortHistory"?null:peak>=limit?0:slope?(limit-peak)/slope:null;
+    return {object,peak,limit,slope,days,resource};
+  });
+}
+function forecast(){
+  if(state.scene==="shortHistory")return boxed("Нет оценки","Недостаточно сопоставимой истории. Для демонстрационного расчёта выберите сценарий «Рост нагрузки · прогноз».");
+  const days=Number(state.horizon);
+  const control='<div class="head"><h2>Прогноз ресурсов</h2><label>Горизонт <select id="horizon">'+[7,30,90].map(d=>'<option value="'+d+'"'+(d===days?" selected":"")+'>'+d+' дней</option>').join("")+'</select></label></div>';
+  const rows=forecastRows().map(r=>[r.object,r.resource,r.peak,r.limit,percent(pct(r.limit-r.peak,r.limit)),fmt(r.slope,2),
+    fmt(r.peak+days*r.slope,1),r.days===null||r.days>days?"Нет пересечения":fmt(r.days,1)+" дн.",
+    r.days===null||r.days>90?mark("OK","ok"):r.days<=30?mark("CRITICAL","crit"):mark("WARNING","warn")]);
+  return control+table("Нагрузка и рабочий предел",["Сервис","Ограничение","Пик RPS","Предел RPS","Запас","Рост RPS/день","RPS к горизонту","До предела","Риск на 90 дней"],rows,"Демо · линейный прогноз по синтетическому тренду за 30 дней.")+
+    '<p class="note">Показаны агрегаты по сервисам. Пороги прогноза · WARNING ≤ 90 дней, CRITICAL ≤ 30 дней.</p>';
+}
+function comparison(){
+  const features=[
+    ["L1, L2, L3 и активные события",1,"RPS, HTTP 4xx/5xx, ALLOW/BLOCK, оценка p50/p95 и причины ошибок по метрикам GRProxy."],
+    ["Мониторинг по CI",2,"Два тестовых CI и группа «Без CI». Трафик и решения из GRProxy с разметкой CI."],
+    ["Поды · факт, план, Ready",1,"Kubernetes и источник плана раскатки. Ready показан отдельно на L1 и L2."],
+    ["Загрузка GPU",1,"Инфраструктурные ряды с привязкой к гардрейлу и устройству."],
+    ["Реализуемость и кардинальность",1,"Карта источников и расчёт для 10, 100, 500 и 1 000 CI."],
+    ["История завершённых инцидентов",2,"История состояния алертов и время подтверждения восстановления."],
+    ["Health check",1,"Результат и время последней проверки по каждому гардрейлу."],
+    ["Расширенная диагностика нагрузки",2,"Уточнённые границы гистограммы, длина сообщений, CPU/RAM и RPS на готовый под."],
+    ["Георезерв Active-Active",3,"Метрики по ЦОД и измеренная мощность при переносе потока в обоих направлениях."],
+    ["Прогноз ресурсов",3,"История нагрузки и профили мощности для горизонтов 7, 30 и 90 дней."]
+  ];
+  const versions=["v1","v2","v3"];
+  const heads=versions.map((name,i)=>name+(i+1===level()?" · выбран":""));
+  const rows=features.map(([label,first,source])=>[label,...versions.map((_,i)=>i+1===first?mark("Добавлено","ok"):i+1>first?"Доступно":"—"),source]);
+  return table("Сравнение инкрементов",["Возможность",...heads,"Данные и условия"],rows,
+    "v1 · MUST　|　v2 · ориентир +1 месяц　|　v3 · ориентир +3 месяца","wrap-table");
+}
+function metricStage(text){
+  if(/по CI.*latency|полного запроса по гардрейлу/i.test(text))return "Проработка к v3";
+  if(/RPS на Ready|длина сообщений|рестарты|история|По CI/i.test(text))return "v2";
+  if(/Георезерв|Прогноз/.test(text))return "v3";
+  return "v1";
+}
+function capacityCalculator(){
+  return '<section id="capacity-controls" class="capacity-controls"><div class="head"><h2>Кардинальность GRProxy</h2><small>7 гардрейлов · сбор каждые 15 секунд</small></div><div class="controls">'+
+    '<label>CI <select id="capacity-ci">'+[10,100,500,1000].map(c=>'<option>'+c+'</option>').join("")+'</select></label>'+
+    '<label>ЦОД <select id="capacity-sites"><option>1</option><option>2</option></select></label>'+
+    '<label>Реплики GRProxy · ЦОД-1 <input id="capacity-a" type="number" min="1" max="100" value="3"></label>'+
+    '<label id="capacity-b-label">Реплики GRProxy · ЦОД-2 <input id="capacity-b" type="number" min="1" max="100" value="3"></label>'+
+    '<label>Qwen · ЦОД-1 <input id="capacity-qa" type="number" min="1" max="100" value="2"></label><label id="capacity-qb-label">Qwen · ЦОД-2 <input id="capacity-qb" type="number" min="1" max="100" value="2"></label>'+
+    '<label><input id="capacity-hist" type="checkbox"> Модель гистограмм по CI</label></div><div id="capacity-result" class="note" aria-live="polite"></div></section>';
+}
+function updateCapacity(){
+  const n=id=>Math.min(100,Math.max(1,Number($(id).value)||1));
+  const ci=Number($("capacity-ci").value),sites=n("capacity-sites");
+  $("capacity-b-label").hidden=sites===1;
+  $("capacity-qb-label").hidden=sites===1;
+  const qwen=n("capacity-qa")+(sites===2?n("capacity-qb"):0);
+  const replicas=n("capacity-a")+(sites===2?n("capacity-b"):0);
+  const hist=$("capacity-hist").checked;
+  const series=7*replicas*(3*ci+15*(hist?ci:1));
+  const seconds=series/15,day=seconds*86400;
+  $("capacity-result").innerHTML=kpis([["Ряды / отсчёты за цикл",fmt(series)],["Отсчётов/с",fmt(seconds,1)],["ГБ/сутки · 1–2 байта/отсчёт",fmt(day/1e9,2)+"–"+fmt(2*day/1e9,2)],["Отсчётов · BLOCK по всем парам за 35 мин",fmt(7*replicas*ci*2*140)],["Подов · минимум гардрейлов",sites*14],["Реплик Qwen · отдельно",qwen]])+
+    'Плотный профиль GRProxy. Ряды Qwen, Judge, HTTP, health check, инфраструктуры, правила и накладные расходы хранилища учитываются отдельно.';
+}
+
+function render(){
+  state=getState();build();charts=[];
+  $("stamp").textContent=stamp(now);
+  $("period").title=stamp(now-state.period*60)+" — "+stamp(now);
+  $("linkbox").hidden=true;
+  $("copy").textContent="Ссылка на экран";
+  $("increment").value=state.increment;
+  $("scene").innerHTML=sceneOptions.filter(o=>allowed(o.value,state.increment,sceneLevel)).map(o=>'<option value="'+o.value+'">'+o.text+'</option>').join("");
+  $("scene").value=state.scene;
+  $("siteBox").hidden=!dual();$("site").value=state.site;$("period").value=state.period;
+  $("guardBox").hidden=!["details","diagnosis"].includes(state.page);
+  $("ciBox").hidden=level()===1||!["consumer","diagnosis"].includes(state.page);
+  $("ci").options[0].disabled=state.page==="consumer";
+  $("guard").value=state.guard;$("ci").value=state.ci;
+  document.querySelector("nav").innerHTML=Object.entries(screens).filter(([page])=>allowed(page,state.increment,screenLevel)).map(([page,text])=>'<a href="'+url({page})+'" '+(page===state.page?'aria-current="page"':'')+'>'+text+'</a>').join("");
+  const content=$("content");
+  content.className=state.page==="overview"?"compact":"";
+  content.innerHTML=({overview,details,consumer,diagnosis,ideas:howto,feasibility,events:eventList,geo,forecast,comparison})[state.page](guardName());
+  if(state.signal){
+    const target=[...content.querySelectorAll("section h2")].find(h=>h.textContent.startsWith(signals[state.signal]));
+    if(target)target.closest("section").classList.add("selected-signal");
+  }
+  syncCharts();
+  if(state.page==="feasibility")updateCapacity();
+  document.querySelectorAll("[data-plot]").forEach(svg=>{
+    svg.addEventListener("pointermove",e=>{
+      const rect=svg.getBoundingClientRect(),pos=((e.clientX-rect.left)*580/rect.width-48)/500;
+      syncCharts(Math.round(Math.min(1,Math.max(0,pos))*(charts[svg.dataset.plot].points.length-1)));
+    });
+    svg.addEventListener("pointerleave",()=>syncCharts());
+  });
+  document.title=screens[state.page]+" · "+(state.page==="consumer"?label(state.ci):state.page==="overview"?"Гардрейлы":state.page==="ideas"?"Принципы экранов":state.page==="feasibility"?"Реализуемость":state.page==="events"?"Активные события":state.guard)+" · v3";
+  if(["latency","qwen"].includes(state.signal))content.querySelector(".selected-signal")?.scrollIntoView({block:"start"});
+  else window.scrollTo(0,0);
+}
+for(const key of ["guard","ci","period","scene","site","increment"])$(key).addEventListener("change",()=>{
+  const value=$(key).value,notice=$("switch-note");
+  const unavailable=key==="increment"&&!allowed(state.scene,value,sceneLevel);
+  notice.hidden=!unavailable;
+  if(unavailable)notice.textContent="Сценарий доступен в более позднем инкременте. Включена штатная работа.";
+  const reset=key==="scene"||key==="guard"?{signal:"",resolved:""}:{};
+  location.hash=url({...reset,[key]:value});
+});
+$("content").addEventListener("change",e=>{
+  if(e.target.id==="horizon")location.hash=url({horizon:e.target.value});
+  if(e.target.closest("#capacity-controls"))updateCapacity();
+});
+$("content").addEventListener("click",e=>{
+  if(e.target.closest(".jump")){
+    const details=document.querySelector("main details");
+    details.open=true;
+    details.querySelector("summary").focus({preventScroll:true});
+    details.scrollIntoView({block:"start"});
+    return;
+  }
+  const tr=e.target.closest("tr[data-href]");
+  if(tr&&!e.target.closest("a")&&!window.getSelection().toString())location.hash=tr.dataset.href;
+});
+$("copy").onclick=async()=>{
+  const text=location.href.split("#")[0]+url({});
+  try{await navigator.clipboard.writeText(text);$("copy").textContent="Ссылка скопирована"}
+  catch{$("linkbox").value=text;$("linkbox").hidden=false;$("linkbox").select()}
+};
+window.addEventListener("hashchange",render);
+render();
+</script>
+</html>

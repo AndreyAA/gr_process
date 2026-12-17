@@ -1,0 +1,382 @@
+# HELP guard_client_total Per-request client enumeration for unique client counting over time windows in external dashboards.
+# TYPE guard_client_total counter
+guard_client_total{agent="CI09719948",client="unknown",guard="prompt_leak"} 2612
+guard_client_total{agent="CI10016194",client="unknown",guard="prompt_leak"} 34
+guard_client_total{agent="CI10016194",client="unknown",guard="sdct"} 34
+guard_client_total{agent="CI11659981",client="unknown",guard="prompt_leak"} 16
+guard_client_total{agent="CI11659981",client="unknown",guard="sdct"} 16
+guard_client_total{agent="CI12869505",client="unknown",guard="prompt_leak"} 2
+guard_client_total{agent="CI12869505",client="unknown",guard="sdct"} 2
+guard_client_total{agent="CI13300754",client="unknown",guard="prompt_leak"} 169
+guard_client_total{agent="CI13300754",client="unknown",guard="sdct"} 169
+guard_client_total{agent="CI13988685",client="unknown",guard="prompt_leak"} 58
+guard_client_total{agent="CI13988685",client="unknown",guard="sdct"} 58
+guard_client_total{agent="CI14061745",client="unknown",guard="prompt_leak"} 238
+guard_client_total{agent="CI14061745",client="unknown",guard="sdct"} 238
+guard_client_total{agent="CI15091992",client="unknown",guard="prompt_leak"} 4
+guard_client_total{agent="CI15091992",client="unknown",guard="sdct"} 4
+guard_client_total{agent="CI15233849",client="unknown",guard="loop"} 20594
+guard_client_total{agent="CI15233849",client="unknown",guard="prompt_injection"} 41288
+guard_client_total{agent="CI15233849",client="unknown",guard="prompt_leak"} 20635
+guard_client_total{agent="CI15233849",client="unknown",guard="sdct"} 20653
+guard_client_total{agent="CI15311667",client="unknown",guard="prompt_leak"} 2490
+guard_client_total{agent="CI15539970",client="unknown",guard="prompt_leak"} 2
+guard_client_total{agent="CI15539970",client="unknown",guard="sdct"} 2
+guard_client_total{agent="unknown",client="unknown",guard="authority_control"} 1
+guard_client_total{agent="unknown",client="unknown",guard="hallucinations"} 2604
+guard_client_total{agent="unknown",client="unknown",guard="loop"} 4
+guard_client_total{agent="unknown",client="unknown",guard="prompt_injection"} 7851
+guard_client_total{agent="unknown",client="unknown",guard="toxic"} 2530
+# HELP guard_message_length_chars Incoming user message length in characters per guard.
+# TYPE guard_message_length_chars histogram
+guard_message_length_chars_bucket{guard="authority_control",le="100"} 1
+guard_message_length_chars_bucket{guard="authority_control",le="200"} 1
+guard_message_length_chars_bucket{guard="authority_control",le="500"} 1
+guard_message_length_chars_bucket{guard="authority_control",le="800"} 1
+guard_message_length_chars_bucket{guard="authority_control",le="1000"} 1
+guard_message_length_chars_bucket{guard="authority_control",le="2000"} 1
+guard_message_length_chars_bucket{guard="authority_control",le="5000"} 1
+guard_message_length_chars_bucket{guard="authority_control",le="10000"} 1
+guard_message_length_chars_bucket{guard="authority_control",le="+Inf"} 1
+guard_message_length_chars_sum{guard="authority_control"} 6
+guard_message_length_chars_count{guard="authority_control"} 1
+guard_message_length_chars_bucket{guard="hallucinations",le="100"} 2373
+guard_message_length_chars_bucket{guard="hallucinations",le="200"} 2391
+guard_message_length_chars_bucket{guard="hallucinations",le="500"} 2394
+guard_message_length_chars_bucket{guard="hallucinations",le="800"} 2407
+guard_message_length_chars_bucket{guard="hallucinations",le="1000"} 2407
+guard_message_length_chars_bucket{guard="hallucinations",le="2000"} 2407
+guard_message_length_chars_bucket{guard="hallucinations",le="5000"} 2407
+guard_message_length_chars_bucket{guard="hallucinations",le="10000"} 2407
+guard_message_length_chars_bucket{guard="hallucinations",le="+Inf"} 2407
+guard_message_length_chars_sum{guard="hallucinations"} 72174
+guard_message_length_chars_count{guard="hallucinations"} 2407
+guard_message_length_chars_bucket{guard="loop",le="100"} 4
+guard_message_length_chars_bucket{guard="loop",le="200"} 20598
+guard_message_length_chars_bucket{guard="loop",le="500"} 20598
+guard_message_length_chars_bucket{guard="loop",le="800"} 20598
+guard_message_length_chars_bucket{guard="loop",le="1000"} 20598
+guard_message_length_chars_bucket{guard="loop",le="2000"} 20598
+guard_message_length_chars_bucket{guard="loop",le="5000"} 20598
+guard_message_length_chars_bucket{guard="loop",le="10000"} 20598
+guard_message_length_chars_bucket{guard="loop",le="+Inf"} 20598
+guard_message_length_chars_sum{guard="loop"} 2.6979e+06
+guard_message_length_chars_count{guard="loop"} 20598
+guard_message_length_chars_bucket{guard="prompt_injection",le="100"} 21886
+guard_message_length_chars_bucket{guard="prompt_injection",le="200"} 22285
+guard_message_length_chars_bucket{guard="prompt_injection",le="500"} 22427
+guard_message_length_chars_bucket{guard="prompt_injection",le="800"} 23461
+guard_message_length_chars_bucket{guard="prompt_injection",le="1000"} 24696
+guard_message_length_chars_bucket{guard="prompt_injection",le="2000"} 25578
+guard_message_length_chars_bucket{guard="prompt_injection",le="5000"} 25671
+guard_message_length_chars_bucket{guard="prompt_injection",le="10000"} 25706
+guard_message_length_chars_bucket{guard="prompt_injection",le="+Inf"} 25716
+guard_message_length_chars_sum{guard="prompt_injection"} 4.056607e+06
+guard_message_length_chars_count{guard="prompt_injection"} 25716
+guard_message_length_chars_bucket{guard="prompt_leak",le="100"} 23016
+guard_message_length_chars_bucket{guard="prompt_leak",le="200"} 23036
+guard_message_length_chars_bucket{guard="prompt_leak",le="500"} 23039
+guard_message_length_chars_bucket{guard="prompt_leak",le="800"} 23052
+guard_message_length_chars_bucket{guard="prompt_leak",le="1000"} 23052
+guard_message_length_chars_bucket{guard="prompt_leak",le="2000"} 23052
+guard_message_length_chars_bucket{guard="prompt_leak",le="5000"} 23052
+guard_message_length_chars_bucket{guard="prompt_leak",le="10000"} 23052
+guard_message_length_chars_bucket{guard="prompt_leak",le="+Inf"} 23052
+guard_message_length_chars_sum{guard="prompt_leak"} 815466
+guard_message_length_chars_count{guard="prompt_leak"} 23052
+guard_message_length_chars_bucket{guard="sdct",le="100"} 0
+guard_message_length_chars_bucket{guard="sdct",le="200"} 20653
+guard_message_length_chars_bucket{guard="sdct",le="500"} 20653
+guard_message_length_chars_bucket{guard="sdct",le="800"} 20653
+guard_message_length_chars_bucket{guard="sdct",le="1000"} 20653
+guard_message_length_chars_bucket{guard="sdct",le="2000"} 20653
+guard_message_length_chars_bucket{guard="sdct",le="5000"} 20653
+guard_message_length_chars_bucket{guard="sdct",le="10000"} 20653
+guard_message_length_chars_bucket{guard="sdct",le="+Inf"} 20653
+guard_message_length_chars_sum{guard="sdct"} 2.705543e+06
+guard_message_length_chars_count{guard="sdct"} 20653
+guard_message_length_chars_bucket{guard="toxic",le="100"} 4
+guard_message_length_chars_bucket{guard="toxic",le="200"} 4
+guard_message_length_chars_bucket{guard="toxic",le="500"} 4
+guard_message_length_chars_bucket{guard="toxic",le="800"} 4
+guard_message_length_chars_bucket{guard="toxic",le="1000"} 4
+guard_message_length_chars_bucket{guard="toxic",le="2000"} 4
+guard_message_length_chars_bucket{guard="toxic",le="5000"} 4
+guard_message_length_chars_bucket{guard="toxic",le="10000"} 4
+guard_message_length_chars_bucket{guard="toxic",le="+Inf"} 4
+guard_message_length_chars_sum{guard="toxic"} 86
+guard_message_length_chars_count{guard="toxic"} 4
+# HELP guard_requests_total Total requests per guard for per-minute rate calculation.
+# TYPE guard_requests_total counter
+guard_requests_total{guard="authority_control",method="POST",mode="guardrail",slot="slot-4",status="200"} 1
+guard_requests_total{guard="hallucinations",method="POST",mode="guardrail",slot="slot-31",status="200"} 2545
+guard_requests_total{guard="hallucinations",method="POST",mode="guardrail",slot="slot-31",status="500"} 59
+guard_requests_total{guard="loop",method="POST",mode="guardrail",slot="slot-31",status="200"} 20598
+guard_requests_total{guard="prompt_injection",method="POST",mode="guardrail",slot="slot-31",status="200"} 49112
+guard_requests_total{guard="prompt_injection",method="POST",mode="guardrail",slot="slot-31",status="500"} 27
+guard_requests_total{guard="prompt_leak",method="POST",mode="guardrail",slot="slot-31",status="200"} 26253
+guard_requests_total{guard="prompt_leak",method="POST",mode="guardrail",slot="slot-31",status="400"} 1
+guard_requests_total{guard="prompt_leak",method="POST",mode="guardrail",slot="slot-31",status="500"} 6
+guard_requests_total{guard="sdct",method="POST",mode="guardrail",slot="slot-31",status="200"} 21173
+guard_requests_total{guard="sdct",method="POST",mode="guardrail",slot="slot-31",status="500"} 3
+guard_requests_total{guard="toxic",method="POST",mode="guardrail",slot="slot-31",status="200"} 2519
+guard_requests_total{guard="toxic",method="POST",mode="guardrail",slot="slot-31",status="500"} 11
+# HELP proxy_decisions_total Total completed decisions from Prompt Injection to the final result.
+# TYPE proxy_decisions_total counter
+proxy_decisions_total{agent="CI09719948",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 2612
+proxy_decisions_total{agent="CI10016194",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 34
+proxy_decisions_total{agent="CI10016194",client="unknown",final_decision="ALLOW",guard="sdct",judge_result="not_called",prompt_injection_decision="ALLOW"} 34
+proxy_decisions_total{agent="CI11659981",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 16
+proxy_decisions_total{agent="CI11659981",client="unknown",final_decision="ALLOW",guard="sdct",judge_result="not_called",prompt_injection_decision="ALLOW"} 16
+proxy_decisions_total{agent="CI12869505",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 2
+proxy_decisions_total{agent="CI12869505",client="unknown",final_decision="ALLOW",guard="sdct",judge_result="not_called",prompt_injection_decision="ALLOW"} 2
+proxy_decisions_total{agent="CI13300754",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 169
+proxy_decisions_total{agent="CI13300754",client="unknown",final_decision="ALLOW",guard="sdct",judge_result="not_called",prompt_injection_decision="ALLOW"} 168
+proxy_decisions_total{agent="CI13300754",client="unknown",final_decision="BLOCK",guard="sdct",judge_result="not_called",prompt_injection_decision="BLOCK"} 1
+proxy_decisions_total{agent="CI13988685",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 58
+proxy_decisions_total{agent="CI13988685",client="unknown",final_decision="ALLOW",guard="sdct",judge_result="not_called",prompt_injection_decision="ALLOW"} 58
+proxy_decisions_total{agent="CI14061745",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 238
+proxy_decisions_total{agent="CI14061745",client="unknown",final_decision="ALLOW",guard="sdct",judge_result="not_called",prompt_injection_decision="ALLOW"} 238
+proxy_decisions_total{agent="CI15091992",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 4
+proxy_decisions_total{agent="CI15091992",client="unknown",final_decision="ALLOW",guard="sdct",judge_result="not_called",prompt_injection_decision="ALLOW"} 4
+proxy_decisions_total{agent="CI15233849",client="unknown",final_decision="ALLOW",guard="loop",judge_result="not_called",prompt_injection_decision="ALLOW"} 17652
+proxy_decisions_total{agent="CI15233849",client="unknown",final_decision="ALLOW",guard="prompt_injection",judge_result="not_called",prompt_injection_decision="ALLOW"} 38996
+proxy_decisions_total{agent="CI15233849",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 20434
+proxy_decisions_total{agent="CI15233849",client="unknown",final_decision="ALLOW",guard="sdct",judge_result="not_called",prompt_injection_decision="ALLOW"} 20650
+proxy_decisions_total{agent="CI15233849",client="unknown",final_decision="BLOCK",guard="loop",judge_result="not_called",prompt_injection_decision="BLOCK"} 2942
+proxy_decisions_total{agent="CI15233849",client="unknown",final_decision="BLOCK",guard="prompt_injection",judge_result="not_called",prompt_injection_decision="BLOCK"} 2288
+proxy_decisions_total{agent="CI15233849",client="unknown",final_decision="BLOCK",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="BLOCK"} 200
+proxy_decisions_total{agent="CI15311667",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 2484
+proxy_decisions_total{agent="CI15539970",client="unknown",final_decision="ALLOW",guard="prompt_leak",judge_result="not_called",prompt_injection_decision="ALLOW"} 2
+proxy_decisions_total{agent="CI15539970",client="unknown",final_decision="ALLOW",guard="sdct",judge_result="not_called",prompt_injection_decision="ALLOW"} 2
+proxy_decisions_total{agent="unknown",client="unknown",final_decision="ALLOW",guard="hallucinations",judge_result="not_called",prompt_injection_decision="ALLOW"} 2545
+proxy_decisions_total{agent="unknown",client="unknown",final_decision="ALLOW",guard="loop",judge_result="not_called",prompt_injection_decision="ALLOW"} 4
+proxy_decisions_total{agent="unknown",client="unknown",final_decision="ALLOW",guard="prompt_injection",judge_result="false",prompt_injection_decision="BLOCK"} 2236
+proxy_decisions_total{agent="unknown",client="unknown",final_decision="ALLOW",guard="prompt_injection",judge_result="not_called",prompt_injection_decision="ALLOW"} 5285
+proxy_decisions_total{agent="unknown",client="unknown",final_decision="ALLOW",guard="toxic",judge_result="not_called",prompt_injection_decision="ALLOW"} 2519
+proxy_decisions_total{agent="unknown",client="unknown",final_decision="BLOCK",guard="prompt_injection",judge_result="error",prompt_injection_decision="BLOCK"} 186
+proxy_decisions_total{agent="unknown",client="unknown",final_decision="BLOCK",guard="prompt_injection",judge_result="not_called",prompt_injection_decision="BLOCK"} 74
+proxy_decisions_total{agent="unknown",client="unknown",final_decision="BLOCK",guard="prompt_injection",judge_result="true",prompt_injection_decision="BLOCK"} 47
+# HELP proxy_errors_total Total errors by source and stable error type.
+# TYPE proxy_errors_total counter
+proxy_errors_total{source="hallucinations",type="canceled"} 59
+proxy_errors_total{source="prompt_injection",type="canceled"} 27
+proxy_errors_total{source="prompt_leak",type="canceled"} 5
+proxy_errors_total{source="prompt_leak",type="unexpected_status"} 1
+proxy_errors_total{source="qwen",type="canceled"} 176
+proxy_errors_total{source="qwen",type="unexpected_status"} 10
+proxy_errors_total{source="request",type="body_read"} 1
+proxy_errors_total{source="sdct",type="canceled"} 2
+proxy_errors_total{source="sdct",type="unexpected_status"} 1
+proxy_errors_total{source="toxic",type="canceled"} 11
+# HELP proxy_onboarding_errors_all_total Onboarding total errors_all_total
+# TYPE proxy_onboarding_errors_all_total counter
+proxy_onboarding_errors_all_total 0
+# HELP proxy_onboarding_estimated_chunks_all_total Onboarding total estimated_chunks_all_total
+# TYPE proxy_onboarding_estimated_chunks_all_total counter
+proxy_onboarding_estimated_chunks_all_total 0
+# HELP proxy_onboarding_estimated_tokens_all_total Onboarding total estimated_tokens_all_total
+# TYPE proxy_onboarding_estimated_tokens_all_total counter
+proxy_onboarding_estimated_tokens_all_total 0
+# HELP proxy_onboarding_requests_all_total Onboarding total requests_all_total
+# TYPE proxy_onboarding_requests_all_total counter
+proxy_onboarding_requests_all_total 0
+# HELP proxy_onboarding_total_chunks_per_sec_p25 Onboarding total chunks_per_sec percentile p25
+# TYPE proxy_onboarding_total_chunks_per_sec_p25 gauge
+proxy_onboarding_total_chunks_per_sec_p25 0
+# HELP proxy_onboarding_total_chunks_per_sec_p50 Onboarding total chunks_per_sec percentile p50
+# TYPE proxy_onboarding_total_chunks_per_sec_p50 gauge
+proxy_onboarding_total_chunks_per_sec_p50 0
+# HELP proxy_onboarding_total_chunks_per_sec_p90 Onboarding total chunks_per_sec percentile p90
+# TYPE proxy_onboarding_total_chunks_per_sec_p90 gauge
+proxy_onboarding_total_chunks_per_sec_p90 0
+# HELP proxy_onboarding_total_chunks_per_sec_p95 Onboarding total chunks_per_sec percentile p95
+# TYPE proxy_onboarding_total_chunks_per_sec_p95 gauge
+proxy_onboarding_total_chunks_per_sec_p95 0
+# HELP proxy_onboarding_total_chunks_per_sec_p99 Onboarding total chunks_per_sec percentile p99
+# TYPE proxy_onboarding_total_chunks_per_sec_p99 gauge
+proxy_onboarding_total_chunks_per_sec_p99 0
+# HELP proxy_onboarding_total_rps_p25 Onboarding total rps percentile p25
+# TYPE proxy_onboarding_total_rps_p25 gauge
+proxy_onboarding_total_rps_p25 0
+# HELP proxy_onboarding_total_rps_p50 Onboarding total rps percentile p50
+# TYPE proxy_onboarding_total_rps_p50 gauge
+proxy_onboarding_total_rps_p50 0
+# HELP proxy_onboarding_total_rps_p90 Onboarding total rps percentile p90
+# TYPE proxy_onboarding_total_rps_p90 gauge
+proxy_onboarding_total_rps_p90 0
+# HELP proxy_onboarding_total_rps_p95 Onboarding total rps percentile p95
+# TYPE proxy_onboarding_total_rps_p95 gauge
+proxy_onboarding_total_rps_p95 0
+# HELP proxy_onboarding_total_rps_p99 Onboarding total rps percentile p99
+# TYPE proxy_onboarding_total_rps_p99 gauge
+proxy_onboarding_total_rps_p99 0
+# HELP proxy_onboarding_total_tokens_per_sec_p25 Onboarding total tokens_per_sec percentile p25
+# TYPE proxy_onboarding_total_tokens_per_sec_p25 gauge
+proxy_onboarding_total_tokens_per_sec_p25 0
+# HELP proxy_onboarding_total_tokens_per_sec_p50 Onboarding total tokens_per_sec percentile p50
+# TYPE proxy_onboarding_total_tokens_per_sec_p50 gauge
+proxy_onboarding_total_tokens_per_sec_p50 0
+# HELP proxy_onboarding_total_tokens_per_sec_p90 Onboarding total tokens_per_sec percentile p90
+# TYPE proxy_onboarding_total_tokens_per_sec_p90 gauge
+proxy_onboarding_total_tokens_per_sec_p90 0
+# HELP proxy_onboarding_total_tokens_per_sec_p95 Onboarding total tokens_per_sec percentile p95
+# TYPE proxy_onboarding_total_tokens_per_sec_p95 gauge
+proxy_onboarding_total_tokens_per_sec_p95 0
+# HELP proxy_onboarding_total_tokens_per_sec_p99 Onboarding total tokens_per_sec percentile p99
+# TYPE proxy_onboarding_total_tokens_per_sec_p99 gauge
+proxy_onboarding_total_tokens_per_sec_p99 0
+# HELP proxy_request_duration_seconds End-to-end proxy request duration in seconds.
+# TYPE proxy_request_duration_seconds histogram
+proxy_request_duration_seconds_bucket{le="0.005"} 11
+proxy_request_duration_seconds_bucket{le="0.01"} 37706
+proxy_request_duration_seconds_bucket{le="0.025"} 96163
+proxy_request_duration_seconds_bucket{le="0.05"} 118116
+proxy_request_duration_seconds_bucket{le="0.1"} 119732
+proxy_request_duration_seconds_bucket{le="0.25"} 119783
+proxy_request_duration_seconds_bucket{le="0.5"} 120049
+proxy_request_duration_seconds_bucket{le="1"} 121762
+proxy_request_duration_seconds_bucket{le="2.5"} 122308
+proxy_request_duration_seconds_bucket{le="5"} 122308
+proxy_request_duration_seconds_bucket{le="10"} 122308
+proxy_request_duration_seconds_bucket{le="+Inf"} 122308
+proxy_request_duration_seconds_sum 4076.3419073899795
+proxy_request_duration_seconds_count 122308
+# HELP proxy_requests_total Total proxy requests by final HTTP status.
+# TYPE proxy_requests_total counter
+proxy_requests_total{status="200"} 122201
+proxy_requests_total{status="400"} 1
+proxy_requests_total{status="500"} 106
+# HELP upstream_request_duration_seconds Upstream request duration in seconds.
+# TYPE upstream_request_duration_seconds histogram
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="0.005"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="0.01"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="0.025"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="0.05"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="0.1"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="0.25"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="0.5"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="1"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="2.5"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="5"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="10"} 1
+upstream_request_duration_seconds_bucket{upstream="authority_control",le="+Inf"} 1
+upstream_request_duration_seconds_sum{upstream="authority_control"} 0
+upstream_request_duration_seconds_count{upstream="authority_control"} 1
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="0.005"} 13
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="0.01"} 2280
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="0.025"} 2539
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="0.05"} 2545
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="0.1"} 2545
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="0.25"} 2545
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="0.5"} 2570
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="1"} 2604
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="2.5"} 2604
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="5"} 2604
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="10"} 2604
+upstream_request_duration_seconds_bucket{upstream="hallucinations",le="+Inf"} 2604
+upstream_request_duration_seconds_sum{upstream="hallucinations"} 50.36657139200006
+upstream_request_duration_seconds_count{upstream="hallucinations"} 2604
+upstream_request_duration_seconds_bucket{upstream="loop",le="0.005"} 4
+upstream_request_duration_seconds_bucket{upstream="loop",le="0.01"} 15990
+upstream_request_duration_seconds_bucket{upstream="loop",le="0.025"} 20570
+upstream_request_duration_seconds_bucket{upstream="loop",le="0.05"} 20592
+upstream_request_duration_seconds_bucket{upstream="loop",le="0.1"} 20598
+upstream_request_duration_seconds_bucket{upstream="loop",le="0.25"} 20598
+upstream_request_duration_seconds_bucket{upstream="loop",le="0.5"} 20598
+upstream_request_duration_seconds_bucket{upstream="loop",le="1"} 20598
+upstream_request_duration_seconds_bucket{upstream="loop",le="2.5"} 20598
+upstream_request_duration_seconds_bucket{upstream="loop",le="5"} 20598
+upstream_request_duration_seconds_bucket{upstream="loop",le="10"} 20598
+upstream_request_duration_seconds_bucket{upstream="loop",le="+Inf"} 20598
+upstream_request_duration_seconds_sum{upstream="loop"} 182.63687218300007
+upstream_request_duration_seconds_count{upstream="loop"} 20598
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="0.005"} 3
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="0.01"} 7
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="0.025"} 27290
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="0.05"} 45915
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="0.1"} 49038
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="0.25"} 49135
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="0.5"} 49139
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="1"} 49139
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="2.5"} 49139
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="5"} 49139
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="10"} 49139
+upstream_request_duration_seconds_bucket{upstream="prompt_injection",le="+Inf"} 49139
+upstream_request_duration_seconds_sum{upstream="prompt_injection"} 1314.1501165220086
+upstream_request_duration_seconds_count{upstream="prompt_injection"} 49139
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="0.005"} 5
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="0.01"} 21663
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="0.025"} 26231
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="0.05"} 26256
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="0.1"} 26259
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="0.25"} 26259
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="0.5"} 26259
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="1"} 26259
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="2.5"} 26259
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="5"} 26259
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="10"} 26259
+upstream_request_duration_seconds_bucket{upstream="prompt_leak",le="+Inf"} 26259
+upstream_request_duration_seconds_sum{upstream="prompt_leak"} 228.67439287599964
+upstream_request_duration_seconds_count{upstream="prompt_leak"} 26259
+upstream_request_duration_seconds_bucket{upstream="qwen",le="0.005"} 1
+upstream_request_duration_seconds_bucket{upstream="qwen",le="0.01"} 4
+upstream_request_duration_seconds_bucket{upstream="qwen",le="0.025"} 5
+upstream_request_duration_seconds_bucket{upstream="qwen",le="0.05"} 16
+upstream_request_duration_seconds_bucket{upstream="qwen",le="0.1"} 24
+upstream_request_duration_seconds_bucket{upstream="qwen",le="0.25"} 41
+upstream_request_duration_seconds_bucket{upstream="qwen",le="0.5"} 607
+upstream_request_duration_seconds_bucket{upstream="qwen",le="1"} 1968
+upstream_request_duration_seconds_bucket{upstream="qwen",le="2.5"} 2469
+upstream_request_duration_seconds_bucket{upstream="qwen",le="5"} 2469
+upstream_request_duration_seconds_bucket{upstream="qwen",le="10"} 2469
+upstream_request_duration_seconds_bucket{upstream="qwen",le="+Inf"} 2469
+upstream_request_duration_seconds_sum{upstream="qwen"} 1883.2647236660046
+upstream_request_duration_seconds_count{upstream="qwen"} 2469
+upstream_request_duration_seconds_bucket{upstream="sdct",le="0.005"} 1
+upstream_request_duration_seconds_bucket{upstream="sdct",le="0.01"} 2944
+upstream_request_duration_seconds_bucket{upstream="sdct",le="0.025"} 21084
+upstream_request_duration_seconds_bucket{upstream="sdct",le="0.05"} 21161
+upstream_request_duration_seconds_bucket{upstream="sdct",le="0.1"} 21162
+upstream_request_duration_seconds_bucket{upstream="sdct",le="0.25"} 21166
+upstream_request_duration_seconds_bucket{upstream="sdct",le="0.5"} 21168
+upstream_request_duration_seconds_bucket{upstream="sdct",le="1"} 21174
+upstream_request_duration_seconds_bucket{upstream="sdct",le="2.5"} 21176
+upstream_request_duration_seconds_bucket{upstream="sdct",le="5"} 21176
+upstream_request_duration_seconds_bucket{upstream="sdct",le="10"} 21176
+upstream_request_duration_seconds_bucket{upstream="sdct",le="+Inf"} 21176
+upstream_request_duration_seconds_sum{upstream="sdct"} 267.7134039669987
+upstream_request_duration_seconds_count{upstream="sdct"} 21176
+upstream_request_duration_seconds_bucket{upstream="toxic",le="0.005"} 1
+upstream_request_duration_seconds_bucket{upstream="toxic",le="0.01"} 5
+upstream_request_duration_seconds_bucket{upstream="toxic",le="0.025"} 928
+upstream_request_duration_seconds_bucket{upstream="toxic",le="0.05"} 2520
+upstream_request_duration_seconds_bucket{upstream="toxic",le="0.1"} 2530
+upstream_request_duration_seconds_bucket{upstream="toxic",le="0.25"} 2530
+upstream_request_duration_seconds_bucket{upstream="toxic",le="0.5"} 2530
+upstream_request_duration_seconds_bucket{upstream="toxic",le="1"} 2530
+upstream_request_duration_seconds_bucket{upstream="toxic",le="2.5"} 2530
+upstream_request_duration_seconds_bucket{upstream="toxic",le="5"} 2530
+upstream_request_duration_seconds_bucket{upstream="toxic",le="10"} 2530
+upstream_request_duration_seconds_bucket{upstream="toxic",le="+Inf"} 2530
+upstream_request_duration_seconds_sum{upstream="toxic"} 64.04813712599976
+upstream_request_duration_seconds_count{upstream="toxic"} 2530
+# HELP upstream_requests_total Total upstream requests by upstream and result status.
+# TYPE upstream_requests_total counter
+upstream_requests_total{status="200",upstream="authority_control"} 1
+upstream_requests_total{status="200",upstream="hallucinations"} 2545
+upstream_requests_total{status="200",upstream="loop"} 20598
+upstream_requests_total{status="200",upstream="prompt_injection"} 49112
+upstream_requests_total{status="200",upstream="prompt_leak"} 26253
+upstream_requests_total{status="200",upstream="qwen"} 2283
+upstream_requests_total{status="200",upstream="sdct"} 21173
+upstream_requests_total{status="200",upstream="toxic"} 2519
+upstream_requests_total{status="400",upstream="qwen"} 10
+upstream_requests_total{status="503",upstream="prompt_leak"} 1
+upstream_requests_total{status="503",upstream="sdct"} 1
+upstream_requests_total{status="canceled",upstream="hallucinations"} 59
+upstream_requests_total{status="canceled",upstream="prompt_injection"} 27
+upstream_requests_total{status="canceled",upstream="prompt_leak"} 5
+upstream_requests_total{status="canceled",upstream="qwen"} 176
+upstream_requests_total{status="canceled",upstream="sdct"} 2
+upstream_requests_total{status="canceled",upstream="toxic"} 11

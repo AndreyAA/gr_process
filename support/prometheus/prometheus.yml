@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    environment: local-demo
+
+rule_files:
+  - /etc/prometheus/observations.yml
+
+scrape_configs:
+  - job_name: guardrail-demo
+    static_configs:
+      - targets: [metrics-simulator:8000]
+  - job_name: local-alert-receiver
+    static_configs:
+      - targets: [alert-receiver:8081]
+    metrics_path: /metrics

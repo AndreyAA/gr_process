@@ -1,0 +1,100 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "v1",
+      "type": "link",
+      "url": "/d/guardrails-v1/guardrails-v1"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "v2",
+      "type": "link",
+      "url": "/d/guardrails-v2/guardrails-v2"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "v3",
+      "type": "link",
+      "url": "/d/guardrails-v3/guardrails-v3"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Все события",
+      "type": "link",
+      "url": "/d/guardrails-events/guardrails-events"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Сравнение v1/v2/v3",
+      "type": "link",
+      "url": "/d/guardrails-increments/guardrails-increments"
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Сравнение инкрементов",
+      "type": "text",
+      "gridPos": {
+        "h": 18,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "## Инкременты мониторинга гардрейлов\n\n| Функция | v1 · MUST | v2 · CI | v3 · георезерв и ресурсы |\n|---|---|---|---|\n| L1 / L2 / L3 | Да | Да | Да |\n| Health check, факт / план / Ready | Да | Да | Да |\n| HTTP 4xx/5xx и итоговые BLOCK, окна 30/10/5 минут | Да | Да | Да |\n| Анализ по CI | — | Да | Да |\n| GPU / CPU / RAM | GPU для применимых гардрейлов | Детализация инфраструктуры | В составе прогноза |\n| Active-Active, площадки | Один ЦОД | Один ЦОД | Модель двух площадок |\n| Прогноз срока до предела | — | — | Модельные значения |\n\nВсе значения генератора синтетические. В рабочем GRProxy ещё требуется подтвердить экспорт health check, HTTP-статусов CI и latency по паре CI × гардрейл. Георезерв и прогноз пока демонстрационные."
+      }
+    }
+  ],
+  "refresh": "15s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "guardrails",
+    "increments"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Guardrails · Сравнение v1/v2/v3",
+  "uid": "guardrails-increments",
+  "version": 1
+}
